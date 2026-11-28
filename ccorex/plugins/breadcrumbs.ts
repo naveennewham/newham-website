@@ -13,6 +13,8 @@ export default defineNuxtPlugin(() => {
     const parts = route.path.split('/').filter(Boolean)
     if (!parts.length || (parts[0] === 'resources' && parts.length > 1) || parts[0] === 'studio') return {}
     const items = [{ name: 'Home', path: '' }, ...parts.map((p, i) => ({ name: NAMES[p] ?? p.replace(/-/g, ' '), path: `/${parts.slice(0, i + 1).join('/')}` }))]
+    // There is no /estimating page: the trade pages sit under DeepCost (Home › DeepCost › fire protection).
+    if (parts[0] === 'estimating' && items[1]) items[1] = { name: 'DeepCost', path: '/products/deepcost' }
     return {
       script: [{
         key: 'breadcrumbs', type: 'application/ld+json',
