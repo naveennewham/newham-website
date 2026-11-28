@@ -22,6 +22,14 @@
           <i class="fa-solid fa-circle-info mt-0.5" aria-hidden="true"></i>
           <span>{{ disclaimer }} Nothing you enter leaves your browser or is saved.</span>
         </p>
+        <!-- Demo prompt next to the result: most visitors leave once they have their number. -->
+        <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-brand-200 bg-brand-50 p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-semibold text-ink-900">Working this out for the whole team every month?</p>
+            <p class="mt-1 text-sm text-ink-600">DeepHR runs Singapore payroll with CPF and SDL, and keeps every employee’s leave balance up to date. See it in a 30-minute demo.</p>
+          </div>
+          <NuxtLink to="/contact?app=deephr" class="btn-primary shrink-0" @click="track('demo', 'tool_result')">Book a 30-minute demo</NuxtLink>
+        </div>
       </div>
     </section>
 
@@ -48,8 +56,8 @@
             <p class="mt-3 text-ink-700">{{ cta.text }}</p>
           </div>
           <div class="flex shrink-0 flex-wrap gap-3">
-            <NuxtLink :to="cta.to" class="btn-primary">{{ cta.label }}</NuxtLink>
-            <NuxtLink to="/products/deephr" class="btn-secondary">See DeepHR</NuxtLink>
+            <NuxtLink :to="cta.to" class="btn-primary" @click="track('cta', 'tool_deephr')">{{ cta.label }}</NuxtLink>
+            <NuxtLink to="/contact?app=deephr" class="btn-secondary" @click="track('demo', 'tool_deephr')">Book a demo</NuxtLink>
           </div>
         </div>
       </div>
@@ -82,6 +90,8 @@ const props = defineProps<{
 }>()
 
 const tool = tools.find((t) => t.slug === props.slug)!
+const { $track } = useNuxtApp()
+const track = (target: string, location: string) => $track.event('cta_click', { location, tool: props.slug, target })
 const others = tools.filter((t) => t.slug !== props.slug)
 const config = useRuntimeConfig()
 const pageUrl = `${config.public.siteUrl}${toolPath(tool)}`

@@ -1,5 +1,5 @@
 <template>
-  <aside class="my-10 max-w-[72ch] overflow-hidden rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-6 shadow-card" aria-label="Book a demo">
+  <aside class="my-10 max-w-[72ch] overflow-hidden rounded-2xl border border-brand-200 bg-brand-50 p-6 shadow-card" aria-label="Book a demo">
     <p class="eyebrow flex items-center gap-2"><i class="fa-solid fa-circle-play text-brand-600" aria-hidden="true"></i>{{ app ? app.name : 'CCorex' }}</p>
     <p class="mt-2 text-lg font-bold text-ink-900">{{ app ? `See ${app.name} on your own work` : 'See CCorex on your own workflow' }}</p>
     <p class="mt-1 text-sm text-ink-600">{{ app ? app.tagline : 'Estimating, project delivery and HR & payroll on one sign-in.' }} A 30-minute demo with examples close to your projects.</p>

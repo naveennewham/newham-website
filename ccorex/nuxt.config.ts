@@ -127,7 +127,9 @@ export default defineNuxtConfig({
     '/apps/deeptrack': { redirect: { to: '/products/deeptrack', statusCode: 301 } },
     '/apps/deephr': { redirect: { to: '/products/deephr', statusCode: 301 } },
     '/apps/deepplan-ai': { redirect: { to: '/products/deepplan-ai', statusCode: 301 } },
-    '/products/deepplanai': { redirect: { to: '/products/deepplan-ai', statusCode: 301 } }
+    '/products/deepplanai': { redirect: { to: '/products/deepplan-ai', statusCode: 301 } },
+    // Google found /estimating via old breadcrumbs; the trade estimating pages belong to DeepCost.
+    '/estimating': { redirect: { to: '/products/deepcost', statusCode: 301 } }
   },
   tailwindcss: {
     // main.css holds the @tailwind layers; without this the module adds a second full copy.
