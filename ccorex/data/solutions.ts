@@ -9,6 +9,7 @@ export const solutionPages: SolutionPage[] = [
   { slug: 'attendance-app-singapore', name: 'Attendance app with face and GPS', icon: 'fa-solid fa-location-crosshairs', app: 'deephr', group: 'business' },
   { slug: 'leave-management-system-singapore', name: 'Leave management system', icon: 'fa-solid fa-calendar-days', app: 'deephr', group: 'business' },
   { slug: 'expense-claim-software-singapore', name: 'Expense claim software', icon: 'fa-solid fa-receipt', app: 'deephr', group: 'business' },
+  { slug: 'construction-project-management-software', name: 'Construction project management software', icon: 'fa-solid fa-helmet-safety', app: 'deeptrack', group: 'construction' },
   { slug: 'project-cost-management-software', name: 'Project cost management software', icon: 'fa-solid fa-chart-line', app: 'deeptrack', group: 'construction' },
   { slug: 'procurement-software-singapore', name: 'Procurement and purchase order software', icon: 'fa-solid fa-cart-shopping', app: 'deeptrack', group: 'construction' },
   { slug: 'construction-cost-control-software', name: 'Construction cost control software', icon: 'fa-solid fa-chart-line', app: 'deeptrack', group: 'construction' },
