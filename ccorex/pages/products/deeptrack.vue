@@ -495,7 +495,8 @@ const solutionLinks = [
   { to: '/solutions/construction-cost-control-software', name: 'Construction cost control software', icon: 'fa-solid fa-chart-line' },
   { to: '/solutions/progress-claim-software', name: 'Progress claim software', icon: 'fa-solid fa-file-invoice-dollar' },
   { to: '/resources/sop-act-payment-claims-singapore', name: 'Guide: SOP Act payment claims', icon: 'fa-solid fa-scale-balanced' },
-  { to: '/resources/retention-sum-singapore', name: 'Guide: retention sums', icon: 'fa-solid fa-piggy-bank' }
+  { to: '/resources/retention-sum-singapore', name: 'Guide: retention sums', icon: 'fa-solid fa-piggy-bank' },
+  { to: '/resources/purchase-order-approval-process-construction', name: 'Guide: purchase order approval process', icon: 'fa-solid fa-file-contract' }
 ]
 const faqs = [
   { q: 'Can we buy DeepTrack on its own?', a: 'Yes. DeepTrack is sold on its own in Starter, Growth and Enterprise tiers, priced per user. You do not need any other CCorex app; DeepCost or DeepHR can be added later on the same sign-in.' },
