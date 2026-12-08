@@ -12,6 +12,8 @@
       </div>
     </section>
 
+    <HomeDeepTrackSpotlight />
+
     <!-- Capability marquee -->
     <section class="border-b border-ink-100 bg-ink-50 py-6" aria-label="What CCorex covers">
       <UiMarquee :items="capabilities" label="CCorex capabilities" />
