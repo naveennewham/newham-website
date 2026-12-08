@@ -47,4 +47,25 @@ const app = computed(() => {
   if (!a) throw new Error(`Unknown app ${props.slug}`)
   return a
 })
+
+// Describe the tour video to search engines so the product page can show as a video result.
+if (props.tour) {
+  const site = useRuntimeConfig().public.siteUrl
+  const [m, sec] = (props.tourDuration ?? '0:0').split(':').map(Number)
+  useHead({
+    script: [{
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'VideoObject',
+        name: `${app.value.name} tour`,
+        description: `${app.value.name}: ${app.value.summary}`,
+        thumbnailUrl: `${site}/videos/tour-${props.tour}-poster.webp`,
+        contentUrl: `${site}/videos/tour-${props.tour}.mp4`,
+        uploadDate: '2026-10-15',
+        ...(props.tourDuration ? { duration: `PT${m || 0}M${sec || 0}S` } : {}),
+        publisher: { '@type': 'Organization', name: 'Newham Solutions Pte. Ltd.' }
+      })
+    }]
+  })
+}
 </script>
