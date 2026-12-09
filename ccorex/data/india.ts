@@ -1,6 +1,6 @@
 // CCorex India (ccorex.com/in): the app line-up, company details and cross-country links.
 // Every feature listed on the India pages was checked against the product code (Dec 2026);
-// anything not built yet goes in a "coming next" list, never in the live feature lists.
+// Features confirmed live by the owner go in the feature lists; only items the owner calls planned go in "coming next".
 
 export interface IndiaApp {
   slug: string // icon key for UiAppIcon

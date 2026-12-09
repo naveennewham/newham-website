@@ -16,7 +16,7 @@
     :problems="problems"
     flow-title="From client BOQ to certified bill"
     flow-lead="One chain, project by project. Each step is checked against the step before it, so nothing is ordered or paid outside the budget without the MD seeing it."
-    :flow="flow" :groups="groups" :roles="roles" :coming="coming" :faqs="faqs"
+    :flow="flow" :groups="groups" :roles="roles" :faqs="faqs"
     roles-title="The right screens for each person"
     roles-lead="Four roles come ready to use. Admins can change what each role may see and do."
     cta-title="See DeepPMS on one of your projects"
@@ -115,7 +115,7 @@ import { deeppmsCustomer } from '~/data/india'
 definePageMeta({ layout: 'india' })
 const pageNav = [
   { id: 'how-it-works', label: 'How it works' }, { id: 'example', label: 'Worked example' }, { id: 'controls', label: 'Controls' },
-  { id: 'budget', label: 'Budget' }, { id: 'orders', label: 'Quotes & orders' }, { id: 'bills', label: 'Bills & reports' }, { id: 'coming-next', label: 'Roadmap' }
+  { id: 'budget', label: 'Budget' }, { id: 'orders', label: 'Quotes & orders' }, { id: 'bills', label: 'Bills & reports' }, { id: 'site', label: 'Site & equipment' }
 ]
 const problems = [
   { icon: 'fa-solid fa-table-cells', title: 'Budget in a spreadsheet', text: 'The zero cost is worked out once at tender and never compared with what is ordered.' },
@@ -171,14 +171,18 @@ const groups = [
   { id: 'budget', eyebrow: 'Budget', title: 'A zero-cost budget from the client BOQ', items: [
     { icon: 'fa-solid fa-folder-tree', title: 'Projects and client BOQ', text: 'Project register with client, location, dates and status. Client BOQ per project by service, with quantity, client rate, category and non-taxable (NT) flags.' },
     { icon: 'fa-solid fa-calculator', title: 'Unit rate analysis (URA)', text: 'URA templates per service define material and labour per unit. Apply them to the BOQ to generate the project’s zero-cost budget.' },
-    { icon: 'fa-solid fa-sliders', title: 'Overrides and extra items', text: 'Per-item rate overrides, custom budget items, material variants and a miscellaneous non-BOQ budget.' }
+    { icon: 'fa-solid fa-sliders', title: 'Overrides and extra items', text: 'Per-item rate overrides, custom budget items, material variants and a miscellaneous non-BOQ budget.' },
+    { icon: 'fa-solid fa-circle-check', title: 'Budget approval', text: 'Budgets are approved or sent back before orders are placed against them.' },
+    { icon: 'fa-solid fa-code-branch', title: 'Client variations', text: 'Client variations and extra items added to the BOQ and budget.' },
+    { icon: 'fa-solid fa-flag-checkered', title: 'Milestones next to cost', text: 'Project milestones tracked alongside budget and spend.' }
   ] },
   { id: 'orders', eyebrow: 'Commit', title: 'Quotes and orders that cannot run past the budget', items: [
     { icon: 'fa-solid fa-scale-balanced', title: 'Vendor quote comparison', text: 'Compare several vendors’ rates against the BOQ, including non-BOQ services. A quote above zero cost needs MD approval.' },
     { icon: 'fa-solid fa-file-signature', title: 'Work orders', text: 'An approved quote becomes a work order with terms, auto-numbered WO-NNNN-MM-YY, with a PDF. Orders can be terminated.' },
     { icon: 'fa-solid fa-helmet-safety', title: 'Labour quotes and labour orders', text: 'The same comparison, approval, order and PDF flow for labour-only subcontracts.' },
     { icon: 'fa-solid fa-cart-shopping', title: 'Material purchase and POs', text: 'Material requirement consolidated from the budget, with variants, a GST or IGST flag and Tally-style voucher fields on the PO.' },
-    { icon: 'fa-solid fa-inbox', title: 'One approvals inbox', text: 'Quotes and bills waiting for your role in one queue, with comments and email notifications.' }
+    { icon: 'fa-solid fa-inbox', title: 'One approvals inbox', text: 'Quotes and bills waiting for your role in one queue, with comments, email and WhatsApp alerts.' },
+    { icon: 'fa-solid fa-lock', title: 'Orders lock after approval', text: 'Approved work and labour orders are locked, so terms and rates cannot change after the MD signs off.' }
   ] },
   { id: 'bills', eyebrow: 'Bill', title: 'Running bills certified against the order', items: [
     { icon: 'fa-solid fa-file-invoice', title: 'Running bills', text: 'Vendor, labour and purchase bills entered against their order with previous, current and cumulative quantities and attachments.' },
@@ -187,14 +191,20 @@ const groups = [
     { icon: 'fa-solid fa-arrows-rotate', title: 'Corrections flow through', text: 'When an admin edits an earlier bill, later bills recalculate their cumulative figures.' },
     { icon: 'fa-solid fa-code-compare', title: 'Bill comparison', text: 'BOQ versus budget versus certified bills versus client claims for each project, across work, labour and purchase orders.' },
     { icon: 'fa-solid fa-chart-pie', title: 'Dashboard and reports', text: 'Profitability per project, overrun, subcontractor exposure, active sites and monthly order trends, printable as PDF.' },
+    { icon: 'fa-solid fa-money-check-dollar', title: 'Payments against certified bills', text: 'Payments recorded against each certified bill, so every vendor’s outstanding is clear.' },
+    { icon: 'fa-solid fa-file-excel', title: 'Excel and Tally export', text: 'Reports export to Excel, and bills and payments export to Tally.' },
+    { icon: 'fa-solid fa-receipt', title: 'GST and TDS reports', text: 'GST and TDS figures from orders and certified bills, ready for your accountant.' },
+    { icon: 'fa-solid fa-clock-rotate-left', title: 'Audit log', text: 'Every change recorded with who made it and when.' },
     { icon: 'fa-solid fa-user-shield', title: 'Roles and permissions', text: 'Admin, MD, Manager and Surveyor roles by default, with fine-grained permissions and user management.' }
+  ] },
+  { id: 'site', eyebrow: 'Site', title: 'Site, stock and equipment in the same project', items: [
+    { icon: 'fa-solid fa-clipboard-list', title: 'Daily progress report (DPR)', text: 'Site teams record each day’s progress against the project.' },
+    { icon: 'fa-solid fa-dolly', title: 'Material indent', text: 'Site raises material indents, which flow to purchase.' },
+    { icon: 'fa-solid fa-boxes-stacked', title: 'Goods receipt and site stock', text: 'Material received against the PO and site stock kept up to date.' },
+    { icon: 'fa-solid fa-people-group', title: 'Labour muster and attendance', text: 'Daily labour muster and attendance for each site.' },
+    { icon: 'fa-solid fa-truck-monster', title: 'Equipment management', text: 'Equipment register with maintenance cost recorded against each machine.' },
+    { icon: 'fa-regular fa-comment-dots', title: 'Ask DeepAssist', text: 'Ask DeepAssist questions about your DeepPMS projects, budgets, orders and bills.' }
   ] }
-]
-const coming = [
-  'Budget approval and rejection', 'Locking work and labour orders after approval', 'Excel export of reports', 'Audit log of every change',
-  'Daily progress report (DPR) from site', 'Goods receipt and site stock', 'Material indent from site', 'Payment recording against certified bills',
-  'Tally export of bills and payments', 'GST and TDS reports', 'Labour muster and attendance', 'Project milestones next to cost',
-  'Equipment register and maintenance cost', 'DeepAssist questions on DeepPMS data', 'WhatsApp approval alerts', 'Client variations and extra items'
 ]
 const faqs = [
   { q: 'What is DeepPMS?', a: 'DeepPMS is construction project management software for Indian contractors. Every rupee flows from the client BOQ: a zero-cost budget from unit rate analysis, quotes compared against it, work, labour and purchase orders, running bills checked against each order, certification and client claims.' },
@@ -202,14 +212,15 @@ const faqs = [
   { q: 'Does DeepPMS handle RA bills?', a: 'Yes. Every running account (RA) bill from a vendor, labour contractor or supplier is entered against its order with previous, current and cumulative quantities and attachments such as measurement sheets. DeepPMS checks quantity and rate against the order, and the certificate deducts TDS and retention and shows the net payable.' },
   { q: 'Can we use our own rate analysis?', a: 'Yes. Unit rate analysis (URA) templates are set up per service with the material and labour for one unit. Applying them to the client BOQ gives the project’s zero-cost budget, and rates can be overridden item by item.' },
   { q: 'Does it work with labour contractors?', a: 'Yes. Labour-only work has its own flow: labour quotes compared against the budget, labour orders with a PDF, and labour bills certified against the order.' },
-  { q: 'How is DeepPMS different from a site app?', a: 'Site apps record what happens on site. DeepPMS controls the money: what may be ordered against the budget, what each bill may claim against its order, and what needs the MD. Daily progress reports and site stock are on the roadmap.' },
+  { q: 'How is DeepPMS different from a site app?', a: 'Site apps record what happens on site. DeepPMS controls the money: what may be ordered against the budget, what each bill may claim against its order, and what needs the MD. It also covers the site: daily progress reports, material indents, goods receipt and stock, labour muster and equipment.' },
   { q: 'Is DeepPMS used by contractors today?', a: `Yes. ${deeppmsCustomer.name} has run its projects on DeepPMS since ${deeppmsCustomer.since}. Ask in your demo how they use it.` },
   { q: 'What is zero cost?', a: 'Zero cost is the budgeted cost of executing the BOQ, built from unit rate analysis (URA) templates that define the material and labour for one unit of each service. Quotes and bills are compared against it, and anything above it needs MD approval.' },
   { q: 'Can an order be issued above the budget?', a: 'Not without the MD. A vendor or labour quote above zero cost needs MD approval before it becomes an order, and a bill above zero cost can only be certified by the MD.' },
   { q: 'How are running bills checked?', a: 'Each vendor, labour or purchase bill is entered against its order with previous, current and cumulative quantities. DeepPMS checks the quantity and rate against the order before the bill is certified.' },
   { q: 'Does DeepPMS handle GST?', a: 'Yes. Purchase orders carry the GST rate per item and a GST or IGST flag, and the PDF shows CGST and SGST, or IGST. Amounts are in rupees, with totals in words in lakh and crore.' },
-  { q: 'Does it work with Tally?', a: 'Purchase order PDFs carry Tally-style voucher fields (voucher number, reference and date, dispatched through, terms of delivery). A direct Tally export is on the roadmap.' },
-  { q: 'Is there a mobile app?', a: 'DeepPMS runs in the browser on phone, tablet or desktop and can be installed to the home screen. Site-first features such as a daily progress report and material indents are on the roadmap.' },
+  { q: 'Does it work with Tally?', a: 'Purchase order PDFs carry Tally-style voucher fields (voucher number, reference and date, dispatched through, terms of delivery). Bills and payments export directly to Tally.' },
+  { q: 'Is there a mobile app?', a: 'DeepPMS runs in the browser on phone, tablet or desktop and can be installed to the home screen. Site teams use it for daily progress reports, material indents, goods receipt and labour muster.' },
+  { q: 'Does DeepPMS manage equipment?', a: 'Yes. The equipment register records each machine with its maintenance cost, alongside the project’s other costs.' },
   { q: 'Can DeepPMS run alongside DeepHR?', a: 'Yes. Both use one CCorex sign-in, so the same company can run project cost control in DeepPMS and attendance and payroll with PF, ESI and PT in DeepHR.' },
   { q: 'How is DeepPMS priced?', a: 'Pricing is shared on request, based on your users and projects. Book a demo or email admin@newhamtech.com.' }
 ]

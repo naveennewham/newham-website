@@ -75,12 +75,12 @@ groups.push({ eyebrow: 'For each team', title: 'Questions people ask every week'
   { icon: 'fa-solid fa-user-tie', title: 'Management', text: '“Headcount by department, as a chart.” “Attendance trend for the last four weeks.”' },
   { icon: 'fa-solid fa-ruler-combined', title: 'Estimating and tenders', text: '“What does the tender say about payment terms?” “Summarise the scope in this document.”' }
 ] })
-const coming = ['Questions on DeepPMS projects, budgets, orders and bills', 'Tamil and Hindi questions']
+const coming = ['Tamil and Hindi questions']
 const faqs = [
   { q: 'What can DeepAssist answer?', a: 'Questions about your own DeepHR data (people, attendance, leave and payroll), documents stored in Deep Drive, and drawings or tender documents you upload. Answers can include charts and PDF or Excel exports.' },
   { q: 'Can DeepAssist change our data?', a: 'No. DeepAssist is read-only: it can look up and summarise your records but cannot create, edit or approve anything.' },
   { q: 'Who can see what?', a: 'DeepAssist only uses the apps your company has and your organisation’s own data, and follows each user’s access.' },
-  { q: 'Does it work with DeepPMS?', a: 'Not yet. Questions on DeepPMS projects, budgets, orders and bills are on the roadmap.' },
+  { q: 'Does it work with DeepPMS?', a: 'Yes. Ask about DeepPMS projects, budgets, orders and bills in plain language.' },
   { q: 'How is DeepAssist priced?', a: 'Pricing is shared on request. Book a demo or email admin@newhamtech.com.' }
 ]
 </script>
