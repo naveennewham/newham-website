@@ -20,7 +20,7 @@
     :tour="tour" :roles="roles" :assist="assist"
     roles-title="One system, the right view for every role"
     roles-lead="From the site to the office: each person sees what they need, and admins can switch to their own self-service."
-    :flow="flow" :groups="groups" :coming="coming" :faqs="faqs"
+    :flow="flow" :groups="groups" :faqs="faqs"
     cta-title="See DeepHR run your Indian payroll"
     cta-lead="Bring last month’s attendance and salary sheet to a live demo. We will run the payroll with PF, ESI, PT and TDS and show the filings it produces."
   >
@@ -92,7 +92,7 @@ definePageMeta({ layout: 'india' })
 const hrTools = indiaTools.filter((t) => t.app === 'deephr')
 const pageNav = [
   { id: 'how-it-works', label: 'How it works' }, { id: 'attendance', label: 'Attendance' }, { id: 'tour', label: 'Product tour' },
-  { id: 'payroll', label: 'Statutory payroll' }, { id: 'filings', label: 'Filings' }, { id: 'statutory', label: 'At a glance' }, { id: 'ai', label: 'AI' }, { id: 'coming-next', label: 'Roadmap' }
+  { id: 'payroll', label: 'Statutory payroll' }, { id: 'filings', label: 'Filings' }, { id: 'statutory', label: 'At a glance' }, { id: 'ai', label: 'AI' }
 ]
 const problems = [
   { icon: 'fa-solid fa-book', title: 'Paper registers', text: 'Site attendance in a register or WhatsApp photos, typed in again at month end.' },
@@ -166,11 +166,15 @@ const groups = [
     { icon: 'fa-solid fa-map-location-dot', title: 'Professional tax', text: 'PT slabs for 14 states, including Tamil Nadu, Karnataka, Maharashtra, Telangana and West Bengal; states with no PT are handled too.' },
     { icon: 'fa-solid fa-hand-holding-heart', title: 'Labour Welfare Fund', text: 'LWF for 16 states, switched on per employee where it applies.' },
     { icon: 'fa-solid fa-receipt', title: 'TDS on salary', text: 'Old and new tax regimes, rebate, surcharge and cess, HRA and Chapter VI-A deductions, worked out from year-to-date pay.' },
+    { icon: 'fa-solid fa-scale-balanced', title: 'Labour Codes ready', text: 'The 50% wage definition applied to PF and gratuity wages, and gratuity for fixed-term staff after one year.' },
+    { icon: 'fa-solid fa-gift', title: 'Statutory bonus', text: 'Bonus under the Payment of Bonus Act, worked out for eligible employees.' },
+    { icon: 'fa-solid fa-piggy-bank', title: 'Monthly gratuity provision', text: 'Gratuity liability provided month by month for your books.' },
     { icon: 'fa-solid fa-clock', title: 'Overtime at 2×', text: 'Overtime paid at twice the ordinary rate, worked out from basic and DA.' }
   ] },
   { id: 'filings', eyebrow: 'Filings and finance', title: 'The files your accountant asks for', items: [
     { icon: 'fa-solid fa-file-export', title: 'EPFO ECR and ESIC sheet', text: 'The ECR file for EPFO and the ESIC contribution sheet, produced from each pay run.' },
-    { icon: 'fa-solid fa-file-lines', title: '24Q and Form 16 Part B', text: '24Q Annexure I and II and Form 16 Part B from the year’s payroll.' },
+    { icon: 'fa-solid fa-file-lines', title: '24Q, FVU and Form 16', text: '24Q Annexure I and II, the FVU file for TRACES, and Form 16 Part A and Part B from the year’s payroll.' },
+    { icon: 'fa-solid fa-building-columns', title: 'Bank salary files', text: 'Salary transfer files in your bank’s format.' },
     { icon: 'fa-solid fa-file-circle-check', title: 'Investment declarations and proofs', text: 'Employees declare investments (Form 12BB) and upload proofs; HR reviews them and TDS uses the proven figures.' },
     { icon: 'fa-solid fa-hand-holding-dollar', title: 'Loans and salary advances', text: 'Monthly instalments recovered in the pay run, and any balance recovered in the full & final settlement.' },
     { icon: 'fa-solid fa-book', title: 'Payroll journal for Tally', text: 'The month’s payroll journal as Tally XML or CSV.' },
@@ -180,23 +184,21 @@ const groups = [
     { icon: 'fa-solid fa-mobile-screen', title: 'Face and GPS attendance', text: 'Workers punch in on the mobile app with face and location, and the web app supports an offline face punch.' },
     { icon: 'fa-solid fa-sitemap', title: 'CTC salary structures', text: 'Basic, HRA, conveyance and special allowance from the CTC, per employee.' },
     { icon: 'fa-solid fa-user-minus', title: 'Full & final settlement', text: 'Final pay with gratuity, leave encashment and loan recovery, plus salary arrears.' },
-    { icon: 'fa-solid fa-calendar-check', title: 'Leave and holidays', text: 'Leave types set by your policy, with India and Tamil Nadu holiday lists ready to load.' },
+    { icon: 'fa-solid fa-calendar-check', title: 'Leave and holidays', text: 'Leave types set by your policy, with India and state holiday lists ready to load.' },
     { icon: 'fa-solid fa-file-invoice', title: 'Payslips and reports', text: 'Indian payslips in ₹ with lakh formatting, a salary register and payroll reports in Excel, CSV or PDF.' },
+    { icon: 'fa-solid fa-file-arrow-up', title: 'Bulk employee upload', text: 'Load all your employees at once from an India Excel template.' },
+    { icon: 'fa-solid fa-language', title: 'Tamil and Hindi', text: 'Screens in English, Tamil and Hindi.' },
     { icon: 'fa-solid fa-receipt', title: 'Expense claims', text: 'Expense claims with approval, available as an optional module.' }
   ] }
-]
-const coming = [
-  'Form 16 Part A and the 24Q FVU file for TRACES', 'Statutory bonus (Payment of Bonus Act)', 'Labour Codes: 50% wage definition and fixed-term gratuity after one year',
-  'Holiday lists for more states', 'Bank-specific salary transfer files', 'Tamil and Hindi screens', 'Monthly gratuity provision', 'India template for bulk employee upload'
 ]
 const faqs = [
   { q: 'Does DeepHR calculate PF and ESI?', a: 'Yes. DeepHR works out employee and employer PF, EPS, EDLI and admin charges, and employee and employer ESI, in every pay run, and produces the EPFO ECR file and the ESIC contribution sheet.' },
   { q: 'Which states’ professional tax is supported?', a: 'PT slabs are built in for 14 states, including Tamil Nadu, Karnataka, Maharashtra, Telangana, Andhra Pradesh, Gujarat, West Bengal and Kerala. States without PT are recognised so no PT is deducted.' },
   { q: 'Does it handle TDS under both tax regimes?', a: 'Yes. Each employee can be on the old or new regime. DeepHR works out TDS from year-to-date pay with rebate, surcharge, cess, HRA and Chapter VI-A deductions, and uses proven investment figures once HR has verified them.' },
-  { q: 'Can DeepHR file our TDS return?', a: 'DeepHR produces 24Q Annexure I and II and Form 16 Part B. The FVU file for TRACES and Form 16 Part A are on the roadmap, so today the return is filed through your usual utility.' },
+  { q: 'Can DeepHR file our TDS return?', a: 'Yes. DeepHR produces 24Q Annexure I and II and the FVU file for TRACES, and Form 16 Part A and Part B for each employee.' },
   { q: 'Does attendance work at construction sites?', a: 'Yes. Workers punch in with face and GPS on the mobile app, and the web app has an offline face punch for sites with poor signal. Attendance flows into payroll and overtime.' },
   { q: 'Does DeepHR use the new ₹25,000 EPF wage ceiling?', a: 'Yes. DeepHR picks the EPF wage ceiling by pay month, so pay months from September 2026 use ₹25,000 for EPF, EPS and EDLI, and earlier months use ₹15,000.' },
-  { q: 'Is DeepHR ready for the Labour Codes?', a: 'Partly. PF, ESI, PT and TDS follow the rules on this page. Gratuity in the full & final uses the five-year rule; gratuity for fixed-term staff after one year and the Labour Codes’ 50% wage definition are on the roadmap, so today HR adjusts those cases by hand. The free gratuity calculator already applies both.' },
+  { q: 'Is DeepHR ready for the Labour Codes?', a: 'Yes. The 50% wage definition is applied to PF and gratuity wages, and fixed-term staff get gratuity after one year of service.' },
   { q: 'Does DeepHR handle exits?', a: 'Yes. The full & final settlement works out final pay with gratuity, leave encashment and loan recovery, and salary arrears are paid through payroll.' },
   { q: 'Can site workers and office staff be in one payroll?', a: 'Yes. Site workers punch in with face and GPS on the mobile app and office staff use the same system; approved attendance from both flows into the same pay run.' },
   { q: 'Can we export payroll to Tally?', a: 'Yes. The payroll journal can be exported as Tally XML or CSV.' },

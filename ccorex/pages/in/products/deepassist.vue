@@ -12,7 +12,7 @@
     :problems="problems"
     flow-title="How a question is answered"
     flow-lead="DeepAssist works inside the apps your company already uses, with the same access each user already has."
-    :flow="flow" :groups="groups" :coming="coming" :faqs="faqs"
+    :flow="flow" :groups="groups" :faqs="faqs"
     cta-title="Ask DeepAssist about your own data"
     cta-lead="In a live demo we load sample HR data and documents and you ask the questions."
   >
@@ -63,6 +63,7 @@ const flow = [
 const groups = [
   { eyebrow: 'What it does', title: 'Questions answered from your own records', items: [
     { icon: 'fa-solid fa-users', title: 'HR and payroll questions', text: 'Headcount, attendance, leave and payroll figures from DeepHR, for the people your role is allowed to see.' },
+    { icon: 'fa-solid fa-language', title: 'English, Tamil and Hindi', text: 'Ask in English, Tamil or Hindi.' },
     { icon: 'fa-solid fa-folder-open', title: 'Document search', text: 'Find and read files stored in Deep Drive without opening folder after folder.' },
     { icon: 'fa-solid fa-compass-drafting', title: 'Drawings and tender documents', text: 'Upload a drawing set or tender document and ask about it; DeepAssist reads the pages it needs.' },
     { icon: 'fa-solid fa-chart-column', title: 'Charts and exports', text: 'Answers can come back as a chart, or as a PDF or Excel file to share.' },
@@ -75,7 +76,6 @@ groups.push({ eyebrow: 'For each team', title: 'Questions people ask every week'
   { icon: 'fa-solid fa-user-tie', title: 'Management', text: '“Headcount by department, as a chart.” “Attendance trend for the last four weeks.”' },
   { icon: 'fa-solid fa-ruler-combined', title: 'Estimating and tenders', text: '“What does the tender say about payment terms?” “Summarise the scope in this document.”' }
 ] })
-const coming = ['Tamil and Hindi questions']
 const faqs = [
   { q: 'What can DeepAssist answer?', a: 'Questions about your own DeepHR data (people, attendance, leave and payroll), documents stored in Deep Drive, and drawings or tender documents you upload. Answers can include charts and PDF or Excel exports.' },
   { q: 'Can DeepAssist change our data?', a: 'No. DeepAssist is read-only: it can look up and summarise your records but cannot create, edit or approve anything.' },
