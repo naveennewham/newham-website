@@ -16,6 +16,7 @@
       <div>
         <h2 class="text-sm font-semibold text-white">Company</h2>
         <ul class="mt-4 space-y-2.5 text-sm">
+          <li><NuxtLink to="/in/resources" class="hover:text-white">Guides</NuxtLink></li>
           <li><NuxtLink to="/in/tools" class="hover:text-white">Free calculators</NuxtLink></li>
           <li v-for="t in indiaTools" :key="t.slug"><NuxtLink :to="indiaToolPath(t)" class="hover:text-white">{{ t.name }}</NuxtLink></li>
           <li><NuxtLink to="/in/contact" class="hover:text-white">Contact &amp; demo</NuxtLink></li>

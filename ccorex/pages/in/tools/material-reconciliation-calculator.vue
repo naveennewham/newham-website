@@ -25,7 +25,7 @@
         <li>Consumption below the lower limit is questioned, because it can mean less cement in the work than specified.</li>
       </ul>
       <h3>Cement presets</h3>
-      <p>Nominal mixes: dry volume 1.54 × cement share × 1,440 kg per cum ÷ 50 kg a bag. 1:4:8 = 3.41, 1:3:6 = 4.43, 1:2:4 = 6.34 and 1:1.5:3 = 8.06 bags per cum. Replace them with your contract’s coefficients.</p>
+      <p>Nominal mixes: dry volume 1.54 × cement share × 1,440 kg per cum ÷ 50 kg a bag. 1:4:8 = 3.41, 1:3:6 = 4.44, 1:2:4 = 6.34 and 1:1.5:3 = 8.06 bags per cum. Replace them with your contract’s coefficients.</p>
     </template>
   </IndiaToolsShell>
 </template>

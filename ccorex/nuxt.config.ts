@@ -89,7 +89,7 @@ export default defineNuxtConfig({
   },
   // Guides (content/guides/*.md) are readable on the server for the sitemap.
   nitro: {
-    serverAssets: [{ baseName: 'guides', dir: fileURLToPath(new URL('./content/guides', import.meta.url)) }],
+    serverAssets: [{ baseName: 'guides', dir: fileURLToPath(new URL('./content/guides', import.meta.url)) }, { baseName: 'guidesIndia', dir: fileURLToPath(new URL('./content/guides-india', import.meta.url)) }],
     // Every page is static HTML served from the CDN (fast for crawlers, no cold starts).
     // Pages are found by following links from the home page, sitemap and robots.txt.
     // Skipped: /studio is dev-only (404 in production); redirect URLs must stay 301s, and

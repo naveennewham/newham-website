@@ -8,6 +8,7 @@ export interface Guide {
   author: string; authorRole?: string; keywords: string[]; related?: string
   faq: { q: string; a: string }[]; html: string; words: number; minutes: number
   download?: { file: string; title: string } // offered behind a short form on the guide page
+  tool?: string // India guides: slug of a free calculator at /in/tools/<tool>
 }
 
 const md = new Marked({ gfm: true })
@@ -30,6 +31,7 @@ export function parseGuide(text: string): Guide | null {
     faq: Array.isArray(fm.faq) ? (fm.faq as { q: string; a: string }[]).filter((f) => f?.q && f?.a) : [],
     html: md.parse(body, { async: false }) as string, words, minutes: Math.max(1, Math.round(words / 220)),
     download: dl?.file ? { file: String(dl.file), title: String(dl.title ?? 'Download') } : undefined,
+    tool: fm.tool ? String(fm.tool) : undefined,
   }
 }
 

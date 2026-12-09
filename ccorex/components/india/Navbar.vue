@@ -164,6 +164,7 @@ const links = [
   { to: '/in/products/deeppms', label: 'DeepPMS' },
   { to: '/in/products/deephr', label: 'DeepHR' },
   { to: '/in/tools', label: 'Free tools' },
+  { to: '/in/resources', label: 'Guides' },
   { to: '/in/contact', label: 'Contact' }
 ]
 </script>
