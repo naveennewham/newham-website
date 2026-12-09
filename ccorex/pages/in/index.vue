@@ -81,6 +81,21 @@
       </div>
     </section>
 
+    <!-- Free tools -->
+    <section class="section-tight">
+      <div class="container-site">
+        <UiSectionHeader eyebrow="Free tools" title="Free calculators for contractors and payroll teams" />
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <li v-for="t in indiaTools" :key="t.slug">
+            <NuxtLink :to="indiaToolPath(t)" class="card flex h-full flex-col gap-2 hover:border-brand-200">
+              <span class="flex items-center gap-3"><i :class="t.icon" class="text-brand-600" aria-hidden="true"></i><span class="font-semibold text-ink-900">{{ t.name }}</span></span>
+              <span class="text-sm leading-relaxed text-ink-600">{{ t.short }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section-tight">
       <div class="container-site grid gap-10 py-6 lg:grid-cols-[1fr_1.6fr]">
@@ -95,6 +110,7 @@
 
 <script setup lang="ts">
 import { indiaApps, indiaCompany, hreflangLinks } from '~/data/india'
+import { indiaTools, indiaToolPath } from '~/data/indiaTools'
 definePageMeta({ layout: 'india' })
 const problems = [
   { icon: 'fa-solid fa-table', title: 'Cost known only at the end', text: 'The BOQ, the budget and the vendor bills live in different sheets, so overruns show up after the money is spent.' },

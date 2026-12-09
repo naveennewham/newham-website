@@ -1,15 +1,15 @@
 <template>
   <IndiaProductPage
     app="deeppms" app-name="DeepPMS" path="/in/products/deeppms" category="Construction project management"
-    eyebrow="DeepPMS · Construction project management · India"
-    seo-title="Construction Project Management Software India — DeepPMS"
-    seo-description="BOQ-driven project cost control for Indian contractors: zero-cost (URA) budgets, work, labour and purchase orders, running bills, certification with TDS and retention, and client claims."
-    h1="Construction project management software for Indian contractors"
-    lead="DeepPMS runs every rupee from the client BOQ: a zero-cost budget from unit rate analysis, vendor and labour quotes compared against it, orders issued with MD approval above zero cost, and running bills certified against each order."
-    :hero-points="['Client BOQ and zero-cost (URA) budget', 'Work, labour and purchase orders', 'Bills checked against the order', 'MD approval above zero cost', 'GST / IGST, ₹ in lakh & crore']"
+    eyebrow="DeepPMS · Construction project management software · India"
+    seo-title="Construction Project Management & RA Bill Software India — DeepPMS"
+    seo-description="Construction project management software for Indian contractors: zero-cost budgets from rate analysis, work, labour and purchase orders checked against the budget, RA bills certified with TDS and retention, and MD approval above budget."
+    h1="Every rupee ordered is checked against the budget"
+    lead="DeepPMS is construction project management software for Indian contractors. From rate analysis to RA bill: the client BOQ becomes a zero-cost budget, every work, labour and purchase order is checked against it, and RA bills are certified against the order. Nothing goes above the budget without the MD."
+    :hero-points="['Zero-cost budget from rate analysis', 'Work, labour and purchase orders', 'RA bills checked against the order', 'MD approval above budget', 'GST / IGST, ₹ in lakh & crore']"
     :page-nav="pageNav"
     problems-title="Cost control that lives in spreadsheets fails quietly"
-    problems-lead="The BOQ is in one file, the budget in another and the bills in a folder. By the time anyone compares them, the money has been spent."
+    problems-lead="The BOQ is in one file, the rate analysis in another, and RA bills and work orders in folders on each site. By the time anyone compares them, the money has been spent."
     problems-result="The result: overruns found at the final account, bills paid twice or above the agreed rate, and margins nobody can explain."
     :problems="problems"
     flow-title="From client BOQ to certified bill"
@@ -83,6 +83,13 @@
             </ul>
           </div>
           <UiChart type="bar" title="Zero cost vs certified, by service" subtitle="One project, ₹ lakh" :data="tradeData" :legend="['Zero cost', 'Certified to date']" />
+        </div>
+        <div class="container-site mt-10">
+          <NuxtLink to="/in/tools/ra-bill-calculator" class="card flex flex-col gap-4 hover:border-brand-200 sm:flex-row sm:items-center sm:justify-between">
+            <span class="flex items-center gap-4"><span class="icon-tile shrink-0"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i></span>
+              <span><span class="block font-semibold text-ink-900">Free RA bill calculator and Excel format</span><span class="block text-sm text-ink-600">Previous, this bill and cumulative, GST, TDS, retention and net payable, with items billed beyond the order flagged.</span></span></span>
+            <span class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700">Open the calculator <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></span>
+          </NuxtLink>
         </div>
       </section>
     </template>
@@ -176,12 +183,18 @@ const coming = [
 ]
 const faqs = [
   { q: 'What is DeepPMS?', a: 'DeepPMS is construction project management software for Indian contractors. Every rupee flows from the client BOQ: a zero-cost budget from unit rate analysis, quotes compared against it, work, labour and purchase orders, running bills checked against each order, certification and client claims.' },
+  { q: 'Who is DeepPMS for?', a: 'Contractors and subcontractors in civil, MEP and finishing work who run several sites, raise RA bills to a developer or main contractor, give work to labour contractors, and want the MD to see any order or bill above the budget before it goes out.' },
+  { q: 'Does DeepPMS handle RA bills?', a: 'Yes. Every running account (RA) bill from a vendor, labour contractor or supplier is entered against its order with previous, current and cumulative quantities and attachments such as measurement sheets. DeepPMS checks quantity and rate against the order, and the certificate deducts TDS and retention and shows the net payable.' },
+  { q: 'Can we use our own rate analysis?', a: 'Yes. Unit rate analysis (URA) templates are set up per service with the material and labour for one unit. Applying them to the client BOQ gives the project’s zero-cost budget, and rates can be overridden item by item.' },
+  { q: 'Does it work with labour contractors?', a: 'Yes. Labour-only work has its own flow: labour quotes compared against the budget, labour orders with a PDF, and labour bills certified against the order.' },
+  { q: 'How is DeepPMS different from a site app?', a: 'Site apps record what happens on site. DeepPMS controls the money: what may be ordered against the budget, what each bill may claim against its order, and what needs the MD. Daily progress reports and site stock are on the roadmap.' },
   { q: 'What is zero cost?', a: 'Zero cost is the budgeted cost of executing the BOQ, built from unit rate analysis (URA) templates that define the material and labour for one unit of each service. Quotes and bills are compared against it, and anything above it needs MD approval.' },
   { q: 'Can an order be issued above the budget?', a: 'Not without the MD. A vendor or labour quote above zero cost needs MD approval before it becomes an order, and a bill above zero cost can only be certified by the MD.' },
   { q: 'How are running bills checked?', a: 'Each vendor, labour or purchase bill is entered against its order with previous, current and cumulative quantities. DeepPMS checks the quantity and rate against the order before the bill is certified.' },
   { q: 'Does DeepPMS handle GST?', a: 'Yes. Purchase orders carry the GST rate per item and a GST or IGST flag, and the PDF shows CGST and SGST, or IGST. Amounts are in rupees, with totals in words in lakh and crore.' },
   { q: 'Does it work with Tally?', a: 'Purchase order PDFs carry Tally-style voucher fields (voucher number, reference and date, dispatched through, terms of delivery). A direct Tally export is on the roadmap.' },
   { q: 'Is there a mobile app?', a: 'DeepPMS runs in the browser on phone, tablet or desktop and can be installed to the home screen. Site-first features such as a daily progress report and material indents are on the roadmap.' },
+  { q: 'Can DeepPMS run alongside DeepHR?', a: 'Yes. Both use one CCorex sign-in, so the same company can run project cost control in DeepPMS and attendance and payroll with PF, ESI and PT in DeepHR.' },
   { q: 'How is DeepPMS priced?', a: 'Pricing is shared on request, based on your users and projects. Book a demo or email admin@newhamtech.com.' }
 ]
 </script>

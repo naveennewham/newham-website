@@ -74,6 +74,12 @@
             </div>
           </UiReveal>
           <p class="mt-6 text-sm text-ink-500">Statutory rates and wage ceilings follow the pay month. Please check your figures with your payroll adviser or CA.</p>
+          <p class="mt-10 text-sm font-semibold text-ink-900">Free calculators using the same rules</p>
+          <ul class="mt-3 grid gap-3 sm:grid-cols-3">
+            <li v-for="t in hrTools" :key="t.slug">
+              <NuxtLink :to="indiaToolPath(t)" class="card flex h-full items-center gap-3 hover:border-brand-200"><i :class="t.icon" class="text-brand-600" aria-hidden="true"></i><span class="font-semibold">{{ t.name }}</span></NuxtLink>
+            </li>
+          </ul>
         </div>
       </section>
     </template>
@@ -81,7 +87,9 @@
 </template>
 
 <script setup lang="ts">
+import { indiaTools, indiaToolPath } from '~/data/indiaTools'
 definePageMeta({ layout: 'india' })
+const hrTools = indiaTools.filter((t) => t.app === 'deephr')
 const pageNav = [
   { id: 'how-it-works', label: 'How it works' }, { id: 'attendance', label: 'Attendance' }, { id: 'tour', label: 'Product tour' },
   { id: 'payroll', label: 'Statutory payroll' }, { id: 'filings', label: 'Filings' }, { id: 'statutory', label: 'At a glance' }, { id: 'ai', label: 'AI' }, { id: 'coming-next', label: 'Roadmap' }
@@ -178,7 +186,7 @@ const groups = [
   ] }
 ]
 const coming = [
-  'Form 16 Part A and the 24Q FVU file for TRACES', 'Statutory bonus (Payment of Bonus Act)', 'Labour Codes wage definition',
+  'Form 16 Part A and the 24Q FVU file for TRACES', 'Statutory bonus (Payment of Bonus Act)', 'Labour Codes: 50% wage definition and fixed-term gratuity after one year',
   'Holiday lists for more states', 'Bank-specific salary transfer files', 'Tamil and Hindi screens', 'Monthly gratuity provision', 'India template for bulk employee upload'
 ]
 const faqs = [
@@ -187,6 +195,10 @@ const faqs = [
   { q: 'Does it handle TDS under both tax regimes?', a: 'Yes. Each employee can be on the old or new regime. DeepHR works out TDS from year-to-date pay with rebate, surcharge, cess, HRA and Chapter VI-A deductions, and uses proven investment figures once HR has verified them.' },
   { q: 'Can DeepHR file our TDS return?', a: 'DeepHR produces 24Q Annexure I and II and Form 16 Part B. The FVU file for TRACES and Form 16 Part A are on the roadmap, so today the return is filed through your usual utility.' },
   { q: 'Does attendance work at construction sites?', a: 'Yes. Workers punch in with face and GPS on the mobile app, and the web app has an offline face punch for sites with poor signal. Attendance flows into payroll and overtime.' },
+  { q: 'Does DeepHR use the new ₹25,000 EPF wage ceiling?', a: 'Yes. DeepHR picks the EPF wage ceiling by pay month, so pay months from September 2026 use ₹25,000 for EPF, EPS and EDLI, and earlier months use ₹15,000.' },
+  { q: 'Is DeepHR ready for the Labour Codes?', a: 'Partly. PF, ESI, PT and TDS follow the rules on this page. Gratuity in the full & final uses the five-year rule; gratuity for fixed-term staff after one year and the Labour Codes’ 50% wage definition are on the roadmap, so today HR adjusts those cases by hand. The free gratuity calculator already applies both.' },
+  { q: 'Does DeepHR handle exits?', a: 'Yes. The full & final settlement works out final pay with gratuity, leave encashment and loan recovery, and salary arrears are paid through payroll.' },
+  { q: 'Can site workers and office staff be in one payroll?', a: 'Yes. Site workers punch in with face and GPS on the mobile app and office staff use the same system; approved attendance from both flows into the same pay run.' },
   { q: 'Can we export payroll to Tally?', a: 'Yes. The payroll journal can be exported as Tally XML or CSV.' },
   { q: 'How is DeepHR priced in India?', a: 'Pricing is shared on request, based on your number of employees. Book a demo or email admin@newhamtech.com.' }
 ]
