@@ -27,8 +27,9 @@ export const indiaApps: IndiaApp[] = [
 export const indiaCompany = {
   name: 'Newham Technological Solutions Pvt Ltd',
   city: 'Chennai, Tamil Nadu',
+  address: '3rd Floor, Plot no. 21, Perungudi, OMR, Chennai, Tamil Nadu 600096', // as published on newhamtech.com
   email: 'admin@newhamtech.com'
-  // Phone, WhatsApp and street address: added once the owner confirms them.
+  // Phone and WhatsApp: added once the owner confirms them.
 }
 
 // India page ↔ Singapore page, for hreflang. Pages without a twin only point at themselves.

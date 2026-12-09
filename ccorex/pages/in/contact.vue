@@ -79,7 +79,7 @@
           <ol class="mt-4 space-y-4 text-sm text-ink-700">
             <li v-for="(s, i) in steps" :key="s"><span class="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white">{{ i + 1 }}</span>{{ s }}</li>
           </ol>
-          <p class="mt-6 text-sm text-ink-600">{{ indiaCompany.name }}<br />{{ indiaCompany.city }}<br /><a :href="`mailto:${indiaCompany.email}`" class="font-semibold text-brand-700">{{ indiaCompany.email }}</a></p>
+          <p class="mt-6 text-sm text-ink-600">{{ indiaCompany.name }}<br />{{ indiaCompany.address }}<br /><a :href="`mailto:${indiaCompany.email}`" class="font-semibold text-brand-700">{{ indiaCompany.email }}</a></p>
         </aside>
       </div>
     </section>

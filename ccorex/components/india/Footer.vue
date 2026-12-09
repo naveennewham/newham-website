@@ -5,6 +5,7 @@
         <img src="/ccorex-logo-sm.png" alt="CCorex" class="h-7 w-auto brightness-0 invert" width="112" height="28" loading="lazy" />
         <p class="mt-4 text-sm leading-relaxed">Project cost control and Indian payroll for construction companies, on one login.</p>
         <p class="mt-4 text-sm">Delivered in India by <span class="font-semibold text-white">{{ indiaCompany.name }}</span>, {{ indiaCompany.city }}.</p>
+        <p class="mt-2 text-xs text-ink-400">{{ indiaCompany.address }}</p>
       </div>
       <div>
         <h2 class="text-sm font-semibold text-white">Products for India</h2>

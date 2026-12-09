@@ -3,19 +3,140 @@
     app="deeppms" app-name="DeepPMS" path="/in/products/deeppms" category="Construction project management"
     eyebrow="DeepPMS · Construction project management · India"
     seo-title="Construction Project Management Software India — DeepPMS"
-    seo-description="BOQ-driven project cost control for Indian contractors: zero-cost (URA) budgets, work, labour and purchase orders, running bills, certification and client claims."
+    seo-description="BOQ-driven project cost control for Indian contractors: zero-cost (URA) budgets, work, labour and purchase orders, running bills, certification with TDS and retention, and client claims."
     h1="Construction project management software for Indian contractors"
     lead="DeepPMS runs every rupee from the client BOQ: a zero-cost budget from unit rate analysis, vendor and labour quotes compared against it, orders issued with MD approval above zero cost, and running bills certified against each order."
-    :hero-points="['Client BOQ and zero-cost (URA) budget', 'Work, labour and purchase orders', 'Running bills checked against the order', 'MD approval above zero cost', 'GST / IGST and INR in lakh & crore']"
+    :hero-points="['Client BOQ and zero-cost (URA) budget', 'Work, labour and purchase orders', 'Bills checked against the order', 'MD approval above zero cost', 'GST / IGST, ₹ in lakh & crore']"
+    :page-nav="pageNav"
+    problems-title="Cost control that lives in spreadsheets fails quietly"
+    problems-lead="The BOQ is in one file, the budget in another and the bills in a folder. By the time anyone compares them, the money has been spent."
+    problems-result="The result: overruns found at the final account, bills paid twice or above the agreed rate, and margins nobody can explain."
+    :problems="problems"
     flow-title="From client BOQ to certified bill"
-    :flow="flow" :groups="groups" :coming="coming" :faqs="faqs"
+    flow-lead="One chain, project by project. Each step is checked against the step before it, so nothing is ordered or paid outside the budget without the MD seeing it."
+    :flow="flow" :groups="groups" :roles="roles" :coming="coming" :faqs="faqs"
+    roles-title="The right screens for each person"
+    roles-lead="Four roles come ready to use. Admins can change what each role may see and do."
     cta-title="See DeepPMS on one of your projects"
     cta-lead="Bring a client BOQ to a live demo. We will build the zero-cost budget, compare quotes and certify a running bill on your own numbers."
-  />
+  >
+    <template #hero>
+      <figure class="rounded-3xl border border-white/10 bg-[#0b111c]/80 p-6 shadow-frame" aria-label="Sample project cost summary in DeepPMS">
+        <figcaption class="flex items-center justify-between gap-3">
+          <span>
+            <span class="block text-sm font-semibold text-white">Project cost · Residential block A</span>
+            <span class="block text-xs text-ink-300">BOQ vs zero cost vs ordered vs certified vs claimed</span>
+          </span>
+          <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-200">Sample data</span>
+        </figcaption>
+        <ul class="mt-6 space-y-4">
+          <li v-for="r in costRows" :key="r.label">
+            <div class="flex items-baseline justify-between text-sm">
+              <span class="text-ink-200">{{ r.label }}</span>
+              <span class="font-semibold tabular-nums text-white">₹{{ r.value }} Cr</span>
+            </div>
+            <div class="mt-1.5 h-2 rounded-full bg-white/10"><div class="h-2 rounded-full" :class="r.tone" :style="{ width: `${r.pct}%` }"></div></div>
+          </li>
+        </ul>
+        <div class="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-5 text-center">
+          <div v-for="k in costKpis" :key="k.label"><p class="text-lg font-bold tabular-nums text-white">{{ k.value }}</p><p class="text-[11px] text-ink-300">{{ k.label }}</p></div>
+        </div>
+      </figure>
+    </template>
+
+    <template #after-flow>
+      <!-- One BOQ line, end to end -->
+      <section id="example" class="section scroll-mt-20">
+        <div class="container-site">
+          <UiSectionHeader eyebrow="Worked example" title="One BOQ line, followed from rate to payment" lead="How DeepPMS treats a single item. The numbers are an illustration; the checks are the ones the software runs." />
+          <div class="mt-12 grid gap-4 lg:grid-cols-4">
+            <div v-for="(st, i) in example" :key="st.title" class="card relative flex flex-col">
+              <span class="flex items-center justify-between">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><i :class="st.icon" aria-hidden="true"></i></span>
+                <span class="text-[11px] font-semibold tabular-nums text-ink-500">{{ String(i + 1).padStart(2, '0') }}</span>
+              </span>
+              <h3 class="mt-4 text-base font-semibold">{{ st.title }}</h3>
+              <dl class="mt-3 flex-1 divide-y divide-ink-100 text-sm">
+                <div v-for="r in st.rows" :key="r[0]" class="flex justify-between gap-3 py-1.5">
+                  <dt class="text-ink-500">{{ r[0] }}</dt><dd class="text-right font-semibold tabular-nums text-ink-900">{{ r[1] }}</dd>
+                </div>
+              </dl>
+              <p class="mt-4 rounded-lg px-3 py-2 text-xs font-medium" :class="st.flag ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-700'">
+                <i :class="st.flag ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-circle-check'" class="mr-1" aria-hidden="true"></i>{{ st.note }}
+              </p>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-ink-500">Illustration with sample figures. TDS and retention percentages are entered on each certificate.</p>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section id="controls" class="section scroll-mt-20 bg-ink-50">
+        <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+          <div>
+            <UiSectionHeader eyebrow="Built-in controls" title="The checks DeepPMS runs for you" lead="These rules are enforced by the software, not left to a reviewer’s memory." />
+            <ul class="mt-8 space-y-4">
+              <li v-for="c in controls" :key="c.title" class="flex gap-3">
+                <i class="fa-solid fa-shield-halved mt-1 text-brand-600" aria-hidden="true"></i>
+                <div><p class="font-semibold text-ink-900">{{ c.title }}</p><p class="text-sm leading-relaxed text-ink-600">{{ c.text }}</p></div>
+              </li>
+            </ul>
+          </div>
+          <UiChart type="bar" title="Zero cost vs certified, by service" subtitle="One project, ₹ lakh" :data="tradeData" :legend="['Zero cost', 'Certified to date']" />
+        </div>
+      </section>
+    </template>
+  </IndiaProductPage>
 </template>
 
 <script setup lang="ts">
 definePageMeta({ layout: 'india' })
+const pageNav = [
+  { id: 'how-it-works', label: 'How it works' }, { id: 'example', label: 'Worked example' }, { id: 'controls', label: 'Controls' },
+  { id: 'budget', label: 'Budget' }, { id: 'orders', label: 'Quotes & orders' }, { id: 'bills', label: 'Bills & reports' }, { id: 'coming-next', label: 'Roadmap' }
+]
+const problems = [
+  { icon: 'fa-solid fa-table-cells', title: 'Budget in a spreadsheet', text: 'The zero cost is worked out once at tender and never compared with what is ordered.' },
+  { icon: 'fa-solid fa-file-signature', title: 'Orders above the rate', text: 'A work order goes out above the budgeted rate and nobody senior sees it.' },
+  { icon: 'fa-solid fa-copy', title: 'Bills that overrun the order', text: 'Cumulative quantities are not checked, so a bill can pass the ordered quantity.' },
+  { icon: 'fa-solid fa-circle-question', title: 'Margin known only at the end', text: 'BOQ, cost and claims are never seen side by side while the job is running.' }
+]
+const costRows = [
+  { label: 'Client BOQ', value: '4.82', pct: 100, tone: 'bg-cyan-400' },
+  { label: 'Zero cost (URA)', value: '3.61', pct: 75, tone: 'bg-brand-500' },
+  { label: 'Ordered (WO + LO + PO)', value: '2.95', pct: 61, tone: 'bg-brand-400' },
+  { label: 'Certified to date', value: '1.74', pct: 36, tone: 'bg-emerald-400' },
+  { label: 'Claimed from client', value: '2.10', pct: 44, tone: 'bg-amber-400' }
+]
+const costKpis = [{ value: '25%', label: 'Budgeted margin' }, { value: '14', label: 'Orders issued' }, { value: '2', label: 'Awaiting MD' }]
+const example = [
+  { icon: 'fa-solid fa-list-ol', title: 'Client BOQ', rows: [['Item', 'PCC 1:4:8'], ['Quantity', '120 cum'], ['Client rate', '₹6,200'], ['BOQ value', '₹7,44,000']], note: 'Taken from the client’s BOQ' },
+  { icon: 'fa-solid fa-calculator', title: 'Zero cost (URA)', rows: [['Material', '₹3,450 / cum'], ['Labour', '₹1,150 / cum'], ['Zero cost', '₹4,600 / cum'], ['Budget', '₹5,52,000']], note: 'Built from the URA template' },
+  { icon: 'fa-solid fa-scale-balanced', title: 'Quotes → work order', rows: [['Vendor A', '₹4,450 / cum'], ['Vendor B', '₹4,800 / cum'], ['Order', 'WO to Vendor A'], ['Order value', '₹5,34,000']], flag: true, note: 'Vendor B is above zero cost: only the MD could approve it' },
+  { icon: 'fa-solid fa-file-invoice', title: 'Running bill 2', rows: [['Previous', '60 cum'], ['This bill', '40 cum'], ['Cumulative', '100 of 120 cum'], ['Gross', '₹1,78,000'], ['TDS 1% · Retention 5%', '− ₹10,680'], ['Net payable', '₹1,67,320']], note: 'Within the ordered quantity and rate' }
+]
+const controls = [
+  { title: 'Quotes above zero cost need the MD', text: 'If a selected vendor or labour rate is above the zero-cost rate, only the MD or an admin can approve the quote.' },
+  { title: 'Orders cannot pass the BOQ quantity', text: 'A work order is refused if its quantity would take the total ordered for that service past the BOQ quantity.' },
+  { title: 'Purchase orders checked against the budget', text: 'A PO rate or quantity above the material’s zero cost is flagged for approval; non-BOQ items are checked against the miscellaneous budget.' },
+  { title: 'Bills checked against the order', text: 'Running bills carry previous, current and cumulative quantities and are validated against the order’s quantity and rate before certification.' },
+  { title: 'Submitted documents lock', text: 'Quotes and purchase orders are locked for editing once submitted for approval.' }
+]
+const tradeData = [
+  { label: 'Civil', value: 142, value2: 96 },
+  { label: 'Masonry', value: 58, value2: 31 },
+  { label: 'Plaster', value: 41, value2: 12 },
+  { label: 'Flooring', value: 52, value2: 9 },
+  { label: 'MEP', value: 68, value2: 26 }
+]
+const roles = [
+  { icon: 'fa-solid fa-user-gear', title: 'Admin', text: 'Sets up masters, URA templates, users and permissions; can edit earlier bills, with later bills recalculated.' },
+  { icon: 'fa-solid fa-user-tie', title: 'MD', text: 'Approves quotes and bills above zero cost, with profitability, overrun and exposure on the dashboard.' },
+  { icon: 'fa-solid fa-people-group', title: 'Manager', text: 'Usually runs the project day to day: quotes, orders and running bills, with an approvals inbox.' },
+  { icon: 'fa-solid fa-ruler-combined', title: 'Surveyor', text: 'Usually prepares the BOQ, the zero-cost budget, quote comparisons and bill quantities.' },
+  { icon: 'fa-solid fa-sliders', title: 'Custom permissions', text: 'Fine-grained permissions per role, so each person sees only the screens they need.' },
+  { icon: 'fa-solid fa-key', title: 'One CCorex sign-in', text: 'Users sign in once at the CCorex portal and open DeepPMS, DeepHR and the other apps.' }
+]
 const flow = [
   { title: 'Client BOQ', text: 'BOQ per project by service, with quantity, client rate and NT flags.', icon: 'fa-solid fa-list-ol' },
   { title: 'Zero cost', text: 'URA templates turn the BOQ into a material and labour budget.', icon: 'fa-solid fa-calculator' },
@@ -25,21 +146,22 @@ const flow = [
   { title: 'Client claims', text: 'Claims recorded item by item against the BOQ.', icon: 'fa-solid fa-indian-rupee-sign' }
 ]
 const groups = [
-  { eyebrow: 'Budget', title: 'A zero-cost budget from the client BOQ', items: [
+  { id: 'budget', eyebrow: 'Budget', title: 'A zero-cost budget from the client BOQ', items: [
     { icon: 'fa-solid fa-folder-tree', title: 'Projects and client BOQ', text: 'Project register with client, location, dates and status. Client BOQ per project by service, with quantity, client rate, category and non-taxable (NT) flags.' },
     { icon: 'fa-solid fa-calculator', title: 'Unit rate analysis (URA)', text: 'URA templates per service define material and labour per unit. Apply them to the BOQ to generate the project’s zero-cost budget.' },
     { icon: 'fa-solid fa-sliders', title: 'Overrides and extra items', text: 'Per-item rate overrides, custom budget items, material variants and a miscellaneous non-BOQ budget.' }
   ] },
-  { eyebrow: 'Commit', title: 'Quotes and orders that cannot run past the budget', items: [
+  { id: 'orders', eyebrow: 'Commit', title: 'Quotes and orders that cannot run past the budget', items: [
     { icon: 'fa-solid fa-scale-balanced', title: 'Vendor quote comparison', text: 'Compare several vendors’ rates against the BOQ, including non-BOQ services. A quote above zero cost needs MD approval.' },
     { icon: 'fa-solid fa-file-signature', title: 'Work orders', text: 'An approved quote becomes a work order with terms, auto-numbered WO-NNNN-MM-YY, with a PDF. Orders can be terminated.' },
     { icon: 'fa-solid fa-helmet-safety', title: 'Labour quotes and labour orders', text: 'The same comparison, approval, order and PDF flow for labour-only subcontracts.' },
     { icon: 'fa-solid fa-cart-shopping', title: 'Material purchase and POs', text: 'Material requirement consolidated from the budget, with variants, a GST or IGST flag and Tally-style voucher fields on the PO.' },
     { icon: 'fa-solid fa-inbox', title: 'One approvals inbox', text: 'Quotes and bills waiting for your role in one queue, with comments and email notifications.' }
   ] },
-  { eyebrow: 'Bill', title: 'Running bills certified against the order', items: [
+  { id: 'bills', eyebrow: 'Bill', title: 'Running bills certified against the order', items: [
     { icon: 'fa-solid fa-file-invoice', title: 'Running bills', text: 'Vendor, labour and purchase bills entered against their order with previous, current and cumulative quantities and attachments.' },
     { icon: 'fa-solid fa-shield-halved', title: 'Checked before certification', text: 'Quantity and rate are validated against the order. Bills above zero cost can only be certified by the MD.' },
+    { icon: 'fa-solid fa-percent', title: 'TDS and retention on the certificate', text: 'Each certificate deducts TDS and retention at the percentages you enter and shows the net payable.' },
     { icon: 'fa-solid fa-arrows-rotate', title: 'Corrections flow through', text: 'When an admin edits an earlier bill, later bills recalculate their cumulative figures.' },
     { icon: 'fa-solid fa-code-compare', title: 'Bill comparison', text: 'BOQ versus budget versus certified bills versus client claims for each project, across work, labour and purchase orders.' },
     { icon: 'fa-solid fa-chart-pie', title: 'Dashboard and reports', text: 'Profitability per project, overrun, subcontractor exposure, active sites and monthly order trends, printable as PDF.' },
@@ -48,9 +170,9 @@ const groups = [
 ]
 const coming = [
   'Budget approval and rejection', 'Locking work and labour orders after approval', 'Excel export of reports', 'Audit log of every change',
-  'Daily progress report (DPR) from site', 'Goods receipt and site stock', 'Material indent from site', 'Payment recording with TDS and retention',
+  'Daily progress report (DPR) from site', 'Goods receipt and site stock', 'Material indent from site', 'Payment recording against certified bills',
   'Tally export of bills and payments', 'GST and TDS reports', 'Labour muster and attendance', 'Project milestones next to cost',
-  'Equipment register and maintenance cost', 'WhatsApp approval alerts', 'Client variations and extra items'
+  'Equipment register and maintenance cost', 'DeepAssist questions on DeepPMS data', 'WhatsApp approval alerts', 'Client variations and extra items'
 ]
 const faqs = [
   { q: 'What is DeepPMS?', a: 'DeepPMS is construction project management software for Indian contractors. Every rupee flows from the client BOQ: a zero-cost budget from unit rate analysis, quotes compared against it, work, labour and purchase orders, running bills checked against each order, certification and client claims.' },

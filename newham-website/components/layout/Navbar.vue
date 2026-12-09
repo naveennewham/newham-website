@@ -90,6 +90,7 @@
                   <span class="text-xs text-ink-500">One sign-in for every app</span>
                   <span class="flex items-center gap-4">
                     <a :href="CCOREX_URL" target="_blank" rel="noopener" class="font-semibold text-brand-700 hover:text-brand-900" @click="menu = false">ccorex.com</a>
+                    <a :href="CCOREX_INDIA_URL" target="_blank" rel="noopener" class="font-semibold text-brand-700 hover:text-brand-900" @click="menu = false">CCorex India</a>
                     <a :href="CCOREX_SIGNIN_URL" class="text-ink-600 hover:text-ink-900" @click="menu = false">Sign in</a>
                   </span>
                 </div>
@@ -147,7 +148,7 @@
 </template>
 
 <script setup lang="ts">
-import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL } from '~/data/ccorex'
+import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL, CCOREX_INDIA_URL } from '~/data/ccorex'
 
 const open = ref(false)
 const menu = ref(false)

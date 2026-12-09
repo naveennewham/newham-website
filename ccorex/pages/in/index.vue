@@ -121,6 +121,6 @@ useSeoMeta({
 useHead({
   htmlAttrs: { lang: 'en-IN' },
   link: [{ rel: 'canonical', href: `${site}/in` }, ...hreflangLinks(site, '/in')],
-  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: indiaCompany.name, url: `${site}/in`, email: indiaCompany.email, address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' } }) }]
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: indiaCompany.name, url: `${site}/in`, email: indiaCompany.email, address: { '@type': 'PostalAddress', streetAddress: '3rd Floor, Plot no. 21, Perungudi, OMR', postalCode: '600096', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' } }) }]
 })
 </script>
