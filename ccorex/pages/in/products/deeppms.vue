@@ -7,6 +7,8 @@
     h1="Every rupee ordered is checked against the budget"
     lead="DeepPMS is construction project management software for Indian contractors. From rate analysis to RA bill: the client BOQ becomes a zero-cost budget, every work, labour and purchase order is checked against it, and RA bills are certified against the order. Nothing goes above the budget without the MD."
     :hero-points="['Zero-cost budget from rate analysis', 'Work, labour and purchase orders', 'RA bills checked against the order', 'MD approval above budget', 'GST / IGST, ₹ in lakh & crore']"
+    :proof="`${deeppmsCustomer.name} has run its projects on DeepPMS since ${deeppmsCustomer.since}: client BOQs, zero-cost budgets, work, labour and purchase orders, and running-bill certification.`"
+    :proof-logo="{ src: deeppmsCustomer.logo, alt: `${deeppmsCustomer.name} logo` }"
     :page-nav="pageNav"
     problems-title="Cost control that lives in spreadsheets fails quietly"
     problems-lead="The BOQ is in one file, the rate analysis in another, and RA bills and work orders in folders on each site. By the time anyone compares them, the money has been spent."
@@ -93,10 +95,23 @@
         </div>
       </section>
     </template>
+
+    <template #after-groups>
+      <section v-if="deeppmsCustomer.quote" class="section">
+        <div class="container-site">
+          <figure class="mx-auto max-w-3xl rounded-3xl border border-ink-100 bg-white p-8 shadow-card sm:p-10">
+            <span class="light-surface inline-flex rounded-lg bg-white px-3 py-1.5 ring-1 ring-ink-100"><img :src="deeppmsCustomer.logo" :alt="`${deeppmsCustomer.name} logo`" width="124" height="40" class="h-8 w-auto" loading="lazy" /></span>
+            <blockquote class="mt-6 font-display text-xl leading-relaxed text-ink-900 sm:text-2xl">“{{ deeppmsCustomer.quote.text }}”</blockquote>
+            <figcaption class="mt-6 text-sm text-ink-600"><span class="font-semibold text-ink-900">{{ deeppmsCustomer.quote.person }}</span>, {{ deeppmsCustomer.quote.role }}, {{ deeppmsCustomer.name }}</figcaption>
+          </figure>
+        </div>
+      </section>
+    </template>
   </IndiaProductPage>
 </template>
 
 <script setup lang="ts">
+import { deeppmsCustomer } from '~/data/india'
 definePageMeta({ layout: 'india' })
 const pageNav = [
   { id: 'how-it-works', label: 'How it works' }, { id: 'example', label: 'Worked example' }, { id: 'controls', label: 'Controls' },
@@ -188,6 +203,7 @@ const faqs = [
   { q: 'Can we use our own rate analysis?', a: 'Yes. Unit rate analysis (URA) templates are set up per service with the material and labour for one unit. Applying them to the client BOQ gives the project’s zero-cost budget, and rates can be overridden item by item.' },
   { q: 'Does it work with labour contractors?', a: 'Yes. Labour-only work has its own flow: labour quotes compared against the budget, labour orders with a PDF, and labour bills certified against the order.' },
   { q: 'How is DeepPMS different from a site app?', a: 'Site apps record what happens on site. DeepPMS controls the money: what may be ordered against the budget, what each bill may claim against its order, and what needs the MD. Daily progress reports and site stock are on the roadmap.' },
+  { q: 'Is DeepPMS used by contractors today?', a: `Yes. ${deeppmsCustomer.name} has run its projects on DeepPMS since ${deeppmsCustomer.since}. Ask in your demo how they use it.` },
   { q: 'What is zero cost?', a: 'Zero cost is the budgeted cost of executing the BOQ, built from unit rate analysis (URA) templates that define the material and labour for one unit of each service. Quotes and bills are compared against it, and anything above it needs MD approval.' },
   { q: 'Can an order be issued above the budget?', a: 'Not without the MD. A vendor or labour quote above zero cost needs MD approval before it becomes an order, and a bill above zero cost can only be certified by the MD.' },
   { q: 'How are running bills checked?', a: 'Each vendor, labour or purchase bill is entered against its order with previous, current and cumulative quantities. DeepPMS checks the quantity and rate against the order before the bill is certified.' },

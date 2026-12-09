@@ -45,6 +45,10 @@
           <p class="eyebrow flex items-center gap-2"><UiAppIcon app="deeppms" size="xs" />DeepPMS · Construction project management</p>
           <h2 class="h-section mt-3">Nothing is ordered or paid above the zero-cost budget without the MD</h2>
           <p class="mt-4 text-ink-700">Client BOQ, unit rate analysis, vendor and labour quotes, work, labour and purchase orders, running bills and certification, in one chain.</p>
+          <div class="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-600">
+            <span class="light-surface inline-flex rounded-lg bg-white px-3 py-1.5 ring-1 ring-ink-100"><img :src="deeppmsCustomer.logo" :alt="`${deeppmsCustomer.name} logo`" width="124" height="40" class="h-8 w-auto" loading="lazy" /></span>
+            <span>In use at {{ deeppmsCustomer.name }} since {{ deeppmsCustomer.since }}.</span>
+          </div>
           <NuxtLink to="/in/products/deeppms" class="btn-primary mt-6">Explore DeepPMS</NuxtLink>
         </div>
         <ul class="grid gap-3 sm:grid-cols-2">
@@ -109,7 +113,7 @@
 </template>
 
 <script setup lang="ts">
-import { indiaApps, indiaCompany, hreflangLinks } from '~/data/india'
+import { indiaApps, indiaCompany, hreflangLinks, deeppmsCustomer } from '~/data/india'
 import { indiaTools, indiaToolPath } from '~/data/indiaTools'
 definePageMeta({ layout: 'india' })
 const problems = [

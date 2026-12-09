@@ -31,6 +31,15 @@
       </div>
     </section>
 
+    <!-- Customer proof -->
+    <section v-if="proof" class="border-b border-ink-100 bg-white">
+      <div class="container-site flex flex-col gap-2 py-5 text-sm sm:flex-row sm:items-center sm:gap-4">
+        <span v-if="proofLogo" class="light-surface inline-flex w-fit shrink-0 items-center rounded-lg bg-white px-3 py-1.5 ring-1 ring-ink-100"><img :src="proofLogo.src" :alt="proofLogo.alt" width="124" height="40" class="h-8 w-auto" loading="lazy" /></span>
+        <span v-else class="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>In use</span>
+        <p class="text-ink-700">{{ proof }}</p>
+      </div>
+    </section>
+
     <!-- Section nav -->
     <nav v-if="pageNav?.length" aria-label="On this page" class="border-b border-ink-100 bg-white">
       <ul class="container-site flex gap-1 overflow-x-auto py-2 text-sm">
@@ -187,6 +196,8 @@ const props = defineProps<{
   app: string; appName: string; path: string; eyebrow: string
   seoTitle: string; seoDescription: string; h1: string; lead: string; heroPoints: string[]
   heroImage?: { src: string; alt: string; url?: string }
+  proof?: string
+  proofLogo?: { src: string; alt: string }
   pageNav?: { id: string; label: string }[]
   problemsTitle?: string; problemsLead?: string; problemsResult?: string; problems?: Card[]
   flowTitle?: string; flowLead?: string; flow?: { title: string; text: string; icon: string }[]

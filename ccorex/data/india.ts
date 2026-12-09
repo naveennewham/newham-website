@@ -40,6 +40,14 @@ export const indiaCompany = {
   // Phone and WhatsApp: added once the owner confirms them.
 }
 
+// DeepPMS customer the owner allowed us to name (Dec 2026: "using it for the last 6 months").
+// Name and logo approved by the owner. `quote` stays empty until Pioneer approves the exact wording;
+// the testimonial block on the DeepPMS page only renders when it is set. Never write one ourselves.
+export const deeppmsCustomer: {
+  name: string; short: string; since: string; logo: string
+  quote?: { text: string; person: string; role: string }
+} = { name: 'Ind Pioneer Engineering and Contracts Pvt Ltd', short: 'Ind Pioneer', since: 'June 2026', logo: '/images/customers/ind-pioneer-logo.png' }
+
 // India page ↔ Singapore page, for hreflang. Pages without a twin only point at themselves.
 export const twins: Record<string, string> = {
   '/in': '/',
