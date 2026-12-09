@@ -5,7 +5,7 @@
     <!-- Customer -->
     <section class="border-b border-ink-100 bg-white">
       <div class="container-site flex flex-col items-center justify-center gap-3 py-6 text-center text-sm text-ink-600 sm:flex-row sm:gap-5">
-        <span class="text-xs font-semibold uppercase tracking-wider text-ink-500">In use since {{ deeppmsCustomer.since }}</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-ink-500">Trusted by</span>
         <span class="light-surface inline-flex rounded-lg bg-white px-3 py-1.5 ring-1 ring-ink-100"><img :src="deeppmsCustomer.logo" :alt="`${deeppmsCustomer.name} logo`" width="124" height="40" class="h-9 w-auto" loading="lazy" /></span>
         <span>{{ deeppmsCustomer.name }} runs its projects on DeepPMS.</span>
       </div>
@@ -231,7 +231,7 @@ const absences = [{ site: 'Site office A', n: 6 }, { site: 'Workshop', n: 3 }, {
 const reasons = [
   { icon: 'fa-solid fa-indian-rupee-sign', title: 'Indian from the ground up', text: 'Rupees in lakh and crore, GST and IGST, TDS, retention, PF, ESI and PT in 14 states.' },
   { icon: 'fa-solid fa-user-shield', title: 'The MD stays in control', text: 'Anything above the budget waits for the MD, on the phone, with WhatsApp alerts.' },
-  { icon: 'fa-solid fa-helmet-safety', title: 'Built with a contractor', text: `Shaped on live projects at ${deeppmsCustomer.short} since ${deeppmsCustomer.since}.` },
+  { icon: 'fa-solid fa-helmet-safety', title: 'Built with a contractor', text: `Shaped on live projects at ${deeppmsCustomer.short}.` },
   { icon: 'fa-solid fa-mobile-screen', title: 'Works on site', text: 'Phones and tablets for DPR, indents, attendance and approvals.' },
   { icon: 'fa-solid fa-book', title: 'Fits your accounts', text: 'Excel and Tally export for bills, payments and payroll.' },
   { icon: 'fa-solid fa-location-dot', title: 'Chennai team', text: 'Set-up, data import and training by our team in Perungudi, Chennai.' }

@@ -7,7 +7,7 @@
     h1="Every rupee ordered is checked against the budget"
     lead="DeepPMS is construction project management software for Indian contractors. From rate analysis to RA bill: the client BOQ becomes a zero-cost budget, every work, labour and purchase order is checked against it, and RA bills are certified against the order. Nothing goes above the budget without the MD."
     :hero-points="['Zero-cost budget from rate analysis', 'Work, labour and purchase orders', 'RA bills checked against the order', 'MD approval above budget', 'GST / IGST, ₹ in lakh & crore']"
-    :proof="`${deeppmsCustomer.name} has run its projects on DeepPMS since ${deeppmsCustomer.since}: client BOQs, zero-cost budgets, work, labour and purchase orders, and running-bill certification.`"
+    :proof="`${deeppmsCustomer.name} runs its projects on DeepPMS: client BOQs, zero-cost budgets, work, labour and purchase orders, and running-bill certification.`"
     :proof-logo="{ src: deeppmsCustomer.logo, alt: `${deeppmsCustomer.name} logo` }"
     :page-nav="pageNav"
     problems-title="Cost control that lives in spreadsheets fails quietly"
@@ -227,7 +227,7 @@ const faqs = [
   { q: 'Can we use our own rate analysis?', a: 'Yes. Unit rate analysis (URA) templates are set up per service with the material and labour for one unit. Applying them to the client BOQ gives the project’s zero-cost budget, and rates can be overridden item by item.' },
   { q: 'Does it work with labour contractors?', a: 'Yes. Labour-only work has its own flow: labour quotes compared against the budget, labour orders with a PDF, and labour bills certified against the order.' },
   { q: 'How is DeepPMS different from a site app?', a: 'Site apps record what happens on site. DeepPMS controls the money: what may be ordered against the budget, what each bill may claim against its order, and what needs the MD. It also covers the site: daily progress reports, material indents, goods receipt and stock, labour muster and equipment.' },
-  { q: 'Is DeepPMS used by contractors today?', a: `Yes. ${deeppmsCustomer.name} has run its projects on DeepPMS since ${deeppmsCustomer.since}. Ask in your demo how they use it.` },
+  { q: 'Is DeepPMS used by contractors today?', a: `Yes. ${deeppmsCustomer.name} runs its projects on DeepPMS. Ask in your demo how they use it.` },
   { q: 'What is zero cost?', a: 'Zero cost is the budgeted cost of executing the BOQ, built from unit rate analysis (URA) templates that define the material and labour for one unit of each service. Quotes and bills are compared against it, and anything above it needs MD approval.' },
   { q: 'Can an order be issued above the budget?', a: 'Not without the MD. A vendor or labour quote above zero cost needs MD approval before it becomes an order, and a bill above zero cost can only be certified by the MD.' },
   { q: 'How are running bills checked?', a: 'Each vendor, labour or purchase bill is entered against its order with previous, current and cumulative quantities. DeepPMS checks the quantity and rate against the order before the bill is certified.' },
