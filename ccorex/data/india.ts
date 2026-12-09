@@ -1,0 +1,49 @@
+// CCorex India (ccorex.com/in): the app line-up, company details and cross-country links.
+// Every feature listed on the India pages was checked against the product code (Dec 2026);
+// anything not built yet goes in a "coming next" list, never in the live feature lists.
+
+export interface IndiaApp {
+  slug: string // icon key for UiAppIcon
+  name: string
+  category: string
+  summary: string
+  to: string // India page, or the shared product page
+  shared?: boolean // same product in Singapore and India
+}
+
+export const indiaApps: IndiaApp[] = [
+  { slug: 'deeppms', name: 'DeepPMS', category: 'Construction project management', to: '/in/products/deeppms',
+    summary: 'BOQ-driven cost control: zero-cost budgets, work, labour and purchase orders, running bills and certification.' },
+  { slug: 'deephr', name: 'DeepHR', category: 'HR & Indian payroll', to: '/in/products/deephr',
+    summary: 'Face and GPS attendance, leave, and payroll with PF, ESI, PT, LWF and TDS, plus ECR and 24Q files.' },
+  { slug: 'deepassist', name: 'DeepAssist', category: 'AI assistant', to: '/in/products/deepassist',
+    summary: 'Ask questions about your own project and HR data in plain language, with charts and PDF / Excel exports.' },
+  { slug: 'pdf-editor', name: 'PDF Editor', category: 'Drawing markup', to: '/products/pdf-editor', shared: true,
+    summary: 'Mark up and sign PDFs: text, signatures, overlays, split and merge.' },
+  { slug: 'deep-drive', name: 'Deep Drive', category: 'Document storage', to: '/products/deep-drive', shared: true,
+    summary: 'Your organisation’s document store: folders, uploads and inline viewing.' }
+]
+
+export const indiaCompany = {
+  name: 'Newham Technological Solutions Pvt Ltd',
+  city: 'Chennai, Tamil Nadu',
+  email: 'admin@newhamtech.com'
+  // Phone, WhatsApp and street address: added once the owner confirms them.
+}
+
+// India page ↔ Singapore page, for hreflang. Pages without a twin only point at themselves.
+export const twins: Record<string, string> = {
+  '/in': '/',
+  '/in/products/deephr': '/products/deephr'
+}
+
+/** hreflang links for a page, given either its India or its Singapore path. */
+export function hreflangLinks(site: string, path: string) {
+  const inPath = path.startsWith('/in') ? path : Object.keys(twins).find((k) => twins[k] === path)
+  const sgPath = path.startsWith('/in') ? twins[path] : path
+  const links: { rel: string; hreflang: string; href: string }[] = []
+  if (sgPath) links.push({ rel: 'alternate', hreflang: 'en-SG', href: `${site}${sgPath === '/' ? '/' : sgPath}` })
+  if (inPath) links.push({ rel: 'alternate', hreflang: 'en-IN', href: `${site}${inPath}` })
+  if (sgPath && inPath) links.push({ rel: 'alternate', hreflang: 'x-default', href: `${site}${sgPath === '/' ? '/' : sgPath}` })
+  return links.length > 1 ? links : []
+}

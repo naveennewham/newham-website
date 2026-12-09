@@ -95,7 +95,7 @@ export default defineNuxtConfig({
     // Skipped: /studio is dev-only (404 in production); redirect URLs must stay 301s, and
     // Netlify serves a static file in place of a redirect.
     // about.html rather than about/index.html: Netlify would 301 /about to /about/.
-    prerender: { crawlLinks: true, autoSubfolderIndex: false, routes: ['/', '/sitemap.xml', '/robots.txt'], ignore: ['/studio', '/apps', '/products/deepplanai'] }
+    prerender: { crawlLinks: true, autoSubfolderIndex: false, routes: ['/', '/in', '/sitemap.xml', '/robots.txt'], ignore: ['/studio', '/apps', '/products/deepplanai'] }
   },
   // Search engines render pages with a cap on how many files they will fetch; a page that needs
   // ~30 files can lose one and fall back to the error page. So the browser build ships few files:

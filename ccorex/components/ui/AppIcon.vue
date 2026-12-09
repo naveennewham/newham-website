@@ -22,6 +22,8 @@ const styles: Record<string, { name: string; icon: string; bg: string }> = {
   'deep-drive': { name: 'Deep Drive', icon: 'fa-regular fa-folder-open', bg: 'bg-gradient-to-br from-[#b257cf] to-[#8433a6]' },
   'pdf-editor': { name: 'PDF Editor', icon: 'fa-regular fa-file-lines', bg: 'bg-gradient-to-br from-[#ec6a5e] to-[#c9413a]' },
   'arivu-ai': { name: 'ARIVU AI', icon: 'fa-regular fa-comment-dots', bg: 'bg-gradient-to-br from-[#8b6cff] to-[#5c3fd8]' },
+  'deeppms': { name: 'DeepPMS', icon: 'fa-solid fa-helmet-safety', bg: 'bg-gradient-to-br from-[#f39b55] to-[#d0662a]' },
+  'deepassist': { name: 'DeepAssist', icon: 'fa-regular fa-comment-dots', bg: 'bg-gradient-to-br from-[#8b6cff] to-[#5c3fd8]' },
   'deepplan-ai': { name: 'DeepPlan AI', icon: 'fa-solid fa-compass-drafting', bg: 'bg-gradient-to-br from-[#5f7cf0] to-[#3c4fc4]' }
 }
 const styleFor = computed(() => styles[props.app] ?? { name: props.app, icon: 'fa-solid fa-cube', bg: 'bg-ink-500' })

@@ -182,6 +182,7 @@
 </template>
 
 <script setup lang="ts">
+import { hreflangLinks } from '~/data/india'
 const config = useRuntimeConfig()
 useSeoMeta({
   title: 'Construction management software for Singapore contractors',
@@ -190,7 +191,7 @@ useSeoMeta({
   ogDescription: 'Estimating, project cost control and HR & payroll for Singapore contractors: DeepCost, DeepTrack and DeepHR on one sign-in, with ARIVU AI in every app.'
 })
 useHead({
-  link: [{ rel: 'canonical', href: config.public.siteUrl + '/' }],
+  link: [{ rel: 'canonical', href: config.public.siteUrl + '/' }, ...hreflangLinks(config.public.siteUrl as string, '/')],
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
