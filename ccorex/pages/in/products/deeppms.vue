@@ -87,11 +87,15 @@
           <UiChart type="bar" title="Zero cost vs certified, by service" subtitle="One project, ₹ lakh" :data="tradeData" :legend="['Zero cost', 'Certified to date']" />
         </div>
         <div class="container-site mt-10">
-          <NuxtLink to="/in/tools/ra-bill-calculator" class="card flex flex-col gap-4 hover:border-brand-200 sm:flex-row sm:items-center sm:justify-between">
-            <span class="flex items-center gap-4"><span class="icon-tile shrink-0"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i></span>
-              <span><span class="block font-semibold text-ink-900">Free RA bill calculator and Excel format</span><span class="block text-sm text-ink-600">Previous, this bill and cumulative, GST, TDS, retention and net payable, with items billed beyond the order flagged.</span></span></span>
-            <span class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700">Open the calculator <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></span>
-          </NuxtLink>
+          <p class="text-sm font-semibold text-ink-900">Free calculators for contractors</p>
+          <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+            <li v-for="t in pmsTools" :key="t.slug">
+              <NuxtLink :to="indiaToolPath(t)" class="card flex h-full items-start gap-4 hover:border-brand-200">
+                <span class="icon-tile shrink-0"><i :class="t.icon" aria-hidden="true"></i></span>
+                <span><span class="block font-semibold text-ink-900">{{ t.name }}</span><span class="block text-sm text-ink-600">{{ t.short }}</span></span>
+              </NuxtLink>
+            </li>
+          </ul>
         </div>
       </section>
     </template>
@@ -112,10 +116,12 @@
 
 <script setup lang="ts">
 import { deeppmsCustomer } from '~/data/india'
+import { indiaTools, indiaToolPath } from '~/data/indiaTools'
+const pmsTools = indiaTools.filter((t) => t.app === 'deeppms')
 definePageMeta({ layout: 'india' })
 const pageNav = [
   { id: 'how-it-works', label: 'How it works' }, { id: 'example', label: 'Worked example' }, { id: 'controls', label: 'Controls' },
-  { id: 'budget', label: 'Budget' }, { id: 'orders', label: 'Quotes & orders' }, { id: 'bills', label: 'Bills & reports' }, { id: 'site', label: 'Site & equipment' }
+  { id: 'budget', label: 'Budget' }, { id: 'orders', label: 'Quotes & orders' }, { id: 'bills', label: 'Bills & reports' }, { id: 'money', label: 'Money owed' }, { id: 'site', label: 'Site & equipment' }
 ]
 const problems = [
   { icon: 'fa-solid fa-table-cells', title: 'Budget in a spreadsheet', text: 'The zero cost is worked out once at tender and never compared with what is ordered.' },
@@ -197,6 +203,14 @@ const groups = [
     { icon: 'fa-solid fa-clock-rotate-left', title: 'Audit log', text: 'Every change recorded with who made it and when.' },
     { icon: 'fa-solid fa-user-shield', title: 'Roles and permissions', text: 'Admin, MD, Manager and Surveyor roles by default, with fine-grained permissions and user management.' }
   ] },
+  { id: 'money', eyebrow: 'Recover', title: 'Money contractors usually lose, tracked on every bill', items: [
+    { icon: 'fa-solid fa-cubes-stacked', title: 'Cement and steel reconciliation', text: 'Client-issued cement and steel reconciled against theoretical consumption from the certified quantities on every RA bill, with the permissible variation and penal recovery shown before the final bill.' },
+    { icon: 'fa-solid fa-arrow-trend-up', title: 'Price escalation claims', text: 'Price variation under 10CC-type clauses worked out each quarter from the bills certified in it, the contract’s component shares and the base indices.' },
+    { icon: 'fa-solid fa-vault', title: 'Retention and DLP release', text: 'Retention held by each client, with the defect liability period end date and a reminder to claim the release.' },
+    { icon: 'fa-solid fa-scale-unbalanced', title: 'TDS and GST TDS credits', text: 'TDS and GST TDS deducted by clients on each bill, matched against Form 26AS and the GST portal, so missing credits are chased.' },
+    { icon: 'fa-solid fa-user-check', title: 'Labour contractor compliance', text: 'A labour bill is held until the contractor uploads that month’s PF and ESI challans and wage register, protecting you as principal employer.' },
+    { icon: 'fa-solid fa-hourglass-half', title: 'MSME 45-day alerts', text: 'Bills from micro and small suppliers flagged before they cross 45 days, so you avoid interest and the tax disallowance.' }
+  ] },
   { id: 'site', eyebrow: 'Site', title: 'Site, stock and equipment in the same project', items: [
     { icon: 'fa-solid fa-clipboard-list', title: 'Daily progress report (DPR)', text: 'Site teams record each day’s progress against the project.' },
     { icon: 'fa-solid fa-dolly', title: 'Material indent', text: 'Site raises material indents, which flow to purchase.' },
@@ -220,6 +234,11 @@ const faqs = [
   { q: 'Does DeepPMS handle GST?', a: 'Yes. Purchase orders carry the GST rate per item and a GST or IGST flag, and the PDF shows CGST and SGST, or IGST. Amounts are in rupees, with totals in words in lakh and crore.' },
   { q: 'Does it work with Tally?', a: 'Purchase order PDFs carry Tally-style voucher fields (voucher number, reference and date, dispatched through, terms of delivery). Bills and payments export directly to Tally.' },
   { q: 'Is there a mobile app?', a: 'DeepPMS runs in the browser on phone, tablet or desktop and can be installed to the home screen. Site teams use it for daily progress reports, material indents, goods receipt and labour muster.' },
+  { q: 'Does DeepPMS reconcile client-issued cement and steel?', a: 'Yes. Issues, returns and site stock are recorded per project, and theoretical consumption is worked out from the certified RA bill quantities, so excess or short consumption shows on every bill, not only at the final bill.' },
+  { q: 'Can DeepPMS work out price escalation?', a: 'Yes. Set the component shares and base indices from the contract once; each quarter’s price variation is worked out from the bills certified in that quarter.' },
+  { q: 'Does DeepPMS track retention and TDS deducted by clients?', a: 'Yes. Retention is tracked per client with the defect liability period end date, and TDS and GST TDS deducted on each bill are matched against Form 26AS and the GST portal.' },
+  { q: 'How does DeepPMS protect us as principal employer?', a: 'A labour contractor’s bill can be held until they upload that month’s PF and ESI challans and wage register. With DeepHR, your own site workers’ PF and ESI are run in the same system.' },
+  { q: 'Does DeepPMS handle the MSME 45-day rule?', a: 'Yes. Bills from micro and small suppliers are flagged before they cross 45 days, so you avoid interest at three times the bank rate and the income-tax disallowance.' },
   { q: 'Does DeepPMS manage equipment?', a: 'Yes. The equipment register records each machine with its maintenance cost, alongside the project’s other costs.' },
   { q: 'Can DeepPMS run alongside DeepHR?', a: 'Yes. Both use one CCorex sign-in, so the same company can run project cost control in DeepPMS and attendance and payroll with PF, ESI and PT in DeepHR.' },
   { q: 'How is DeepPMS priced?', a: 'Pricing is shared on request, based on your users and projects. Book a demo or email admin@newhamtech.com.' }

@@ -243,3 +243,64 @@ export function professionalTaxYear(state: string, monthlyGross: number, female 
   const months = FY_MONTHS.map((m) => ({ month: m, amount: professionalTax(state, monthlyGross, m, female) }))
   return { months, total: months.reduce((a, m) => a + m.amount, 0) }
 }
+
+// ── Material reconciliation (cement / steel) ─────────────────────────────────────────
+// Theoretical consumption = Σ work quantity × coefficient. Consumed = issued − returned − stock at site.
+// Within ± permissible variation: no recovery. Above the upper limit: excess recovered at issue rate × penal multiple.
+// Below the lower limit: flagged (many contracts treat it as a quality issue).
+export interface RecoLine { description: string; unit: string; workQty: number; coefficient: number }
+export interface RecoInput { lines: RecoLine[]; issued: number; returned: number; atSite: number; variationPct: number; issueRate: number; penalMultiple: number }
+export function materialReconciliation(i: RecoInput) {
+  const lines = i.lines.map((l) => ({ ...l, theoretical: r2(pos(l.workQty) * pos(l.coefficient)) }))
+  const theoretical = r2(lines.reduce((s, l) => s + l.theoretical, 0))
+  const consumed = r2(pos(i.issued) - pos(i.returned) - pos(i.atSite))
+  const upper = r2(theoretical * (1 + pos(i.variationPct) / 100))
+  const lower = r2(theoretical * (1 - pos(i.variationPct) / 100))
+  const excess = r2(Math.max(0, consumed - upper))
+  const shortfall = r2(Math.max(0, lower - consumed))
+  const variancePct = theoretical > 0 ? r2(((consumed - theoretical) / theoretical) * 100) : 0
+  const recovery = r2(excess * pos(i.issueRate) * pos(i.penalMultiple))
+  return { lines, theoretical, consumed, upper, lower, excess, shortfall, variancePct, recovery, status: excess > 0 ? 'excess' : shortfall > 0 ? 'short' : 'ok' as 'excess' | 'short' | 'ok' }
+}
+// Cement for nominal mixes: dry volume 1.54 × cement share × 1,440 kg/cum ÷ 50 kg a bag.
+export const cementBagsPerCum = (parts: number) => r2(((1.54 / parts) * 1440) / 50)
+
+// ── Price escalation (10CC-type price variation) ─────────────────────────────────────
+// V = W × X% × (Li − Lo) ÷ Lo for each component, where W = (work done − exclusions) × share of the bill
+// that is variable (85% where the contract keeps 15% for profit and overheads).
+export interface EscComponent { name: string; pct: number; base: number; current: number }
+export interface EscInput { workDone: number; exclusions: number; variablePct: number; components: EscComponent[] }
+export function priceEscalation(i: EscInput) {
+  const w = r2(Math.max(0, pos(i.workDone) - pos(i.exclusions)) * pos(i.variablePct) / 100)
+  const components = i.components.map((c) => {
+    const change = c.base > 0 ? (c.current - c.base) / c.base : 0
+    return { ...c, changePct: r2(change * 100), amount: r2(w * (pos(c.pct) / 100) * change) }
+  })
+  const total = r2(components.reduce((s, c) => s + c.amount, 0))
+  const pctSum = r2(i.components.reduce((s, c) => s + pos(c.pct), 0))
+  return { w, components, total, pctSum }
+}
+
+// ── MSME delayed payment (MSMED Act s.15–16; Income-tax Act 2025 s.37(2)(g), was 43B(h)) ───
+// Due: agreed days (at most 45) from acceptance, or 15 days with no written agreement.
+// Interest: compound with monthly rests at three times the RBI bank rate.
+const day = 86400000
+const parseD = (s: string) => { const d = new Date(`${s}T00:00:00Z`); return Number.isNaN(d.getTime()) ? null : d }
+const fyOf = (d: Date) => (d.getUTCMonth() >= 3 ? d.getUTCFullYear() : d.getUTCFullYear() - 1)
+const fyLabel = (y: number) => `FY ${y}-${String((y + 1) % 100).padStart(2, '0')}`
+export interface MsmeInput { amount: number; accepted: string; agreedDays: number; paid: string; bankRatePct: number }
+export function msmePayment(i: MsmeInput) {
+  const acc = parseD(i.accepted); const paid = parseD(i.paid)
+  if (!acc || !paid || paid < acc) return { valid: false as const }
+  const allowedDays = i.agreedDays > 0 ? Math.min(Math.round(i.agreedDays), 45) : 15
+  const due = new Date(acc.getTime() + allowedDays * day)
+  const daysLate = Math.max(0, Math.round((paid.getTime() - due.getTime()) / day))
+  const rate = (3 * pos(i.bankRatePct)) / 100
+  const fullMonths = Math.floor((daysLate * 12) / 365)
+  const restDays = daysLate - Math.round((fullMonths * 365) / 12)
+  const interest = daysLate > 0 ? r2(pos(i.amount) * (Math.pow(1 + rate / 12, fullMonths) * (1 + (rate * Math.max(0, restDays)) / 365) - 1)) : 0
+  const bookedFy = fyOf(acc); const paidFy = fyOf(paid)
+  const deductionMoves = daysLate > 0 && paidFy > bookedFy
+  return { valid: true as const, allowedDays, due: due.toISOString().slice(0, 10), daysLate, interestRatePct: r2(rate * 100), interest,
+    deductionMoves, bookedFy: fyLabel(bookedFy), paidFy: fyLabel(paidFy) }
+}

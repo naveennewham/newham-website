@@ -1,6 +1,6 @@
 // Checks utils/indiaCalculators.ts against hand-worked examples.
 // Run: node --experimental-strip-types scripts/check-india-calculators.ts
-import { raBill, pfEsi, gratuity, professionalTaxYear, professionalTax } from '../utils/indiaCalculators.ts'
+import { raBill, pfEsi, gratuity, professionalTaxYear, professionalTax, materialReconciliation, cementBagsPerCum, priceEscalation, msmePayment } from '../utils/indiaCalculators.ts'
 
 let fail = 0
 const eq = (name: string, got: unknown, want: unknown) => {
@@ -55,6 +55,21 @@ eq('PT Kerala 3,000/month: 18,000 half-year → 450 in Aug and Feb', [profession
 eq('PT West Bengal 30,000: 150 × 12', professionalTaxYear('WB', 30000).total, 1800)
 eq('PT Madhya Pradesh 40,000: 208 × 11 + 212', professionalTaxYear('MP', 40000).total, 2500)
 eq('PT Delhi: nil', professionalTaxYear('DL', 90000).total, 0)
+
+// Material reconciliation: 100 cum PCC 1:4:8 × 3.41 + 200 cum M20 × 8.06 = 1,953 bags; consumed 2,100 − 20 − 30 = 2,050.
+eq('Cement bags per cum 1:4:8 / 1:1.5:3', [cementBagsPerCum(13), cementBagsPerCum(5.5)], [3.41, 8.06])
+const rc = materialReconciliation({ lines: [{ description: 'PCC', unit: 'cum', workQty: 100, coefficient: 3.41 }, { description: 'RCC', unit: 'cum', workQty: 200, coefficient: 8.06 }],
+  issued: 2100, returned: 20, atSite: 30, variationPct: 3, issueRate: 420, penalMultiple: 2 })
+eq('Reco theoretical / consumed / limits', [rc.theoretical, rc.consumed, rc.upper, rc.lower], [1953, 2050, 2011.59, 1894.41])
+eq('Reco excess 38.41 bags × 420 × 2', [rc.excess, rc.recovery, rc.status, rc.variancePct], [38.41, 32264.4, 'excess', 4.97])
+// Escalation: (1 Cr − 20 L) × 85% = 68 L; materials 50% × 8% = 2,72,000; labour 30% × 5% = 1,02,000.
+const es = priceEscalation({ workDone: 10000000, exclusions: 2000000, variablePct: 85, components: [{ name: 'Materials', pct: 50, base: 150, current: 162 }, { name: 'Labour', pct: 30, base: 400, current: 420 }] })
+eq('Escalation W and total', [es.w, es.components.map((c) => c.amount), es.total], [6800000, [272000, 102000], 374000])
+// MSME: accepted 10 Jan 2027, 60 days agreed → capped at 45 → due 24 Feb; paid 25 May = 90 days late at 3 × 6.25%.
+const ms = msmePayment({ amount: 500000, accepted: '2027-01-10', agreedDays: 60, paid: '2027-05-25', bankRatePct: 6.25 })
+eq('MSME due / days late / rate', ms.valid ? [ms.allowedDays, ms.due, ms.daysLate, ms.interestRatePct, ms.deductionMoves, ms.paidFy] : null, [45, '2027-02-24', 90, 18.75, true, 'FY 2027-28'])
+eq('MSME interest ~23,430 (2 monthly rests + 29 days)', ms.valid ? Math.round(ms.interest) : null, 23430)
+eq('MSME no agreement: 15 days, on time', (() => { const m = msmePayment({ amount: 1000, accepted: '2026-12-01', agreedDays: 0, paid: '2026-12-16', bankRatePct: 6.25 }); return m.valid ? [m.allowedDays, m.daysLate, m.interest] : null })(), [15, 0, 0])
 
 console.log(fail ? `\n${fail} FAILED` : '\nall passed')
 process.exit(fail ? 1 : 0)
