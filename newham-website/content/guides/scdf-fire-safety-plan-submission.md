@@ -7,7 +7,7 @@ updated: 2026-11-05
 author: "Newham engineering team"
 author_role: "M&E estimators and fire protection engineers"
 keywords: [SCDF fire safety plan submission, fire safety plan approval Singapore, FSSD submission, QP fire safety, fire protection plan, Temporary Fire Permit, Fire Safety Certificate, CORENET X SCDF]
-related: /fire-protection-design
+related: /fssd-submission-services
 faq:
   - q: "What is an FSSD submission?"
     a: "FSSD is SCDF's Fire Safety and Shelter Department, which regulates fire safety in buildings. An FSSD submission is the SCDF fire safety plan submission made by the Qualified Person for a project, described in this guide."

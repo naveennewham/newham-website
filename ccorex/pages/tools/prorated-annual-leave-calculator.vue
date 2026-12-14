@@ -1,8 +1,8 @@
 <template>
   <ToolsShell
     slug="prorated-annual-leave-calculator"
-    seo-title="Pro-rated annual leave calculator Singapore (MOM)"
-    seo-description="Free pro-rated annual leave calculator for Singapore: MOM’s formula for staff who join or leave mid-year, the 7 to 14 day table and the 3-month rule."
+    seo-title="MOM Annual Leave Calculator: Pro-rated Leave, Free"
+    seo-description="Enter join or last-day dates and get pro-rated annual leave in seconds, using MOM’s formula, 7–14 day table and rounding rule. Free, no sign-up."
     eyebrow="Free calculator · Singapore leave"
     h1="Pro-rated annual leave calculator for Singapore"
     lead="Work out the annual leave for an employee who joins or leaves part-way through a year of service, using MOM’s formula, entitlement table and rounding rule under the Employment Act."
