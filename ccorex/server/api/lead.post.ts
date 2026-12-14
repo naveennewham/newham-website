@@ -29,6 +29,8 @@ export default defineEventHandler(async (event) => {
   let firstTouch: Record<string, unknown> = {}
   try { firstTouch = JSON.parse(getCookie(event, 'mk_ft') ?? '{}') } catch { firstTouch = {} }
   const form = str(body.form, 60) ?? 'contact'
+  // India enquiries (ccorex.com/in) go to the India workspace in Markaiting.
+  const india = body.region === 'IN'
   const site = new URL(cfg.public.siteUrl ?? 'https://ccorex.com').hostname
   const lead = {
     name, email,
@@ -36,10 +38,10 @@ export default defineEventHandler(async (event) => {
     designation: str(body.role, 200),
     companyName: str(body.company, 300),
     employees: employees(str(body.size, 60)),
-    message: [str(body.subject, 200), str(body.message, 5000), Array.isArray(body.apps) && body.apps.length ? `Apps: ${body.apps.map(String).join(', ')}` : '', str(body.when, 200)].filter(Boolean).join('\n\n') || undefined,
+    message: [india ? 'Region: India' : '', str(body.subject, 200), str(body.message, 5000), Array.isArray(body.apps) && body.apps.length ? `Apps: ${body.apps.map(String).join(', ')}` : '', str(body.when, 200)].filter(Boolean).join('\n\n') || undefined,
     form,
     product: Array.isArray(body.apps) && body.apps.length === 1 ? String(body.apps[0]).split(' —')[0] : undefined,
-    consent: { status: 'given' as const, source: `${site} ${form} form` },
+    consent: { status: 'given' as const, source: `${site}${india ? '/in' : ''} ${form} form` },
     touch: {
       landingPage: str(firstTouch.landingPage, 2000), referrer: str(firstTouch.referrer, 2000),
       utm: (firstTouch.utm as Record<string, string> | undefined) ?? {}, clickIds: (firstTouch.clickIds as Record<string, string> | undefined) ?? {},
@@ -57,7 +59,7 @@ export default defineEventHandler(async (event) => {
     sends.push($fetch(`${cfg.markaitingUrl.replace(/\/$/, '')}/api/public/lead`, {
       method: 'POST',
       headers: { authorization: `Bearer ${cfg.markaitingLeadSecret}` },
-      body: { workspace: cfg.markaitingWorkspace || 'ccorex', lead },
+      body: { workspace: india ? 'ccorex-in' : (cfg.markaitingWorkspace || 'ccorex'), lead },
       timeout: 10_000,
     }))
   }
@@ -67,9 +69,9 @@ export default defineEventHandler(async (event) => {
   // Netlify Forms keeps a copy of every enquiry and emails it (notifications under Netlify → Forms).
   // The "enquiry" form is declared in pages/contact.vue so Netlify detects it at deploy.
   if (cfg.netlifyFormsUrl) {
-    const fields: Record<string, string> = { 'form-name': 'enquiry', form, site }
+    const fields: Record<string, string> = { 'form-name': 'enquiry', form, site: india ? `${site}/in` : site }
     for (const [k, v] of Object.entries(body)) {
-      if (['form', 'pagesViewed', 'website_url', 'consent', 'gaClientId', 'internal'].includes(k)) continue
+      if (['form', 'pagesViewed', 'website_url', 'consent', 'gaClientId', 'internal', 'region'].includes(k)) continue
       const s = Array.isArray(v) ? v.map(String).join(', ') : typeof v === 'string' ? v : undefined
       if (s) fields[k] = s.slice(0, 5000)
     }

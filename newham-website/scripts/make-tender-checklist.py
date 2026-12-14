@@ -96,7 +96,7 @@ for i, text in enumerate([
     'Yellow cells are for you to fill in. Set Status to "Done" and the row turns green.',
     'Sheets: Sequence (13 steps), Compliance (check before you submit), Timeline (work back from closing).',
     'From the guide: newhamtech.com/guides/mep-tender-submission-checklist',
-    'Need take-offs, a priced BOQ or tender support? newhamtech.com/boq-estimation-services · admin@newhamtech.com · +65 9880 4197',
+    'Need take-offs, a priced BOQ or tender support? newhamtech.com/boq-estimation-services · admin@newhamtech.com · +65 8784 8588',
 ], start=13):
     info.cell(row=i, column=1, value=text).font = Font(size=9, color='5B6B73')
 

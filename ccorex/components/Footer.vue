@@ -56,7 +56,7 @@
         <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <NuxtLink to="/privacy" class="hover:text-white">Privacy</NuxtLink>
           <button type="button" class="hover:text-white" @click="openSettings">Cookie settings</button>
-          <span>Built for construction firms in Singapore and India.</span>
+          <span>Built for construction firms in Singapore and <NuxtLink to="/in" class="underline hover:text-white">India</NuxtLink>.</span>
         </p>
       </div>
     </div>

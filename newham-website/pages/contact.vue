@@ -63,10 +63,10 @@
             <h2 class="text-base font-semibold">Email</h2>
             <p class="mt-2 text-sm"><a href="mailto:admin@newhamtech.com" class="font-semibold text-brand-700 hover:text-brand-900">admin@newhamtech.com</a></p>
             <h2 class="mt-6 text-base font-semibold">Phone</h2>
-            <p class="mt-2 text-sm"><a href="tel:+6598804197" class="font-semibold text-brand-700 hover:text-brand-900">+65 9880 4197</a></p>
+            <p class="mt-2 text-sm"><a href="tel:+6587848588" class="font-semibold text-brand-700 hover:text-brand-900">+65 8784 8588</a></p>
             <h2 class="mt-6 text-base font-semibold">Offices</h2>
             <p class="mt-2 text-sm text-ink-600"><span class="font-semibold text-ink-900">Singapore</span><br />101 Kitchener Road, #03-14, Jalan Besar Plaza, Singapore 208511</p>
-            <p class="mt-3 text-sm text-ink-600"><span class="font-semibold text-ink-900">Chennai, India</span><br />3rd Floor, Plot no. 21, Perungudi, OMR, Chennai, Tamil Nadu 600096</p>
+            <p class="mt-3 text-sm text-ink-600"><span class="font-semibold text-ink-900">Chennai, India</span><br />3rd Floor, Plot no. 21, Perungudi, OMR, Chennai, Tamil Nadu 600096<br /><a :href="CCOREX_INDIA_URL" class="font-semibold text-brand-700 hover:text-brand-900">CCorex for India: DeepPMS and DeepHR</a></p>
             <h2 class="mt-6 text-base font-semibold">CCorex users</h2>
             <p class="mt-2 text-sm text-ink-600">Sign in at <a :href="CCOREX_SIGNIN_URL" class="font-semibold text-brand-700 hover:text-brand-900">dash.ccorex.com</a>.</p>
           </div>
@@ -79,7 +79,7 @@
 </template>
 
 <script setup lang="ts">
-import { CCOREX_SIGNIN_URL } from '~/data/ccorex'
+import { CCOREX_SIGNIN_URL, CCOREX_INDIA_URL } from '~/data/ccorex'
 
 const siteUrl = useRuntimeConfig().public.siteUrl as string
 useSeoMeta({

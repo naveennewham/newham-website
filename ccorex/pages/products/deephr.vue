@@ -382,6 +382,7 @@
 </template>
 
 <script setup lang="ts">
+import { hreflangLinks } from '~/data/india'
 import { arivuApps, arivuPlanNote, aiEarlyAccess } from '~/data/arivu'
 
 const config = useRuntimeConfig()
@@ -395,7 +396,7 @@ useSeoMeta({
   ogDescription: description
 })
 useHead({
-  link: [{ rel: 'canonical', href: pageUrl }],
+  link: [{ rel: 'canonical', href: pageUrl }, ...hreflangLinks(config.public.siteUrl as string, '/products/deephr')],
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({

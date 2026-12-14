@@ -2,6 +2,8 @@
 // every app links out to https://ccorex.com/products/<slug>.
 export const CCOREX_URL = 'https://ccorex.com'
 export const CCOREX_SIGNIN_URL = 'https://dash.ccorex.com'
+// CCorex for India (DeepPMS, DeepHR India, DeepAssist), delivered from Chennai.
+export const CCOREX_INDIA_URL = 'https://ccorex.com/in'
 
 export interface CcorexApp {
   slug: string

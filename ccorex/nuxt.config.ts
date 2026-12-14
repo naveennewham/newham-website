@@ -89,13 +89,13 @@ export default defineNuxtConfig({
   },
   // Guides (content/guides/*.md) are readable on the server for the sitemap.
   nitro: {
-    serverAssets: [{ baseName: 'guides', dir: fileURLToPath(new URL('./content/guides', import.meta.url)) }],
+    serverAssets: [{ baseName: 'guides', dir: fileURLToPath(new URL('./content/guides', import.meta.url)) }, { baseName: 'guidesIndia', dir: fileURLToPath(new URL('./content/guides-india', import.meta.url)) }],
     // Every page is static HTML served from the CDN (fast for crawlers, no cold starts).
     // Pages are found by following links from the home page, sitemap and robots.txt.
     // Skipped: /studio is dev-only (404 in production); redirect URLs must stay 301s, and
     // Netlify serves a static file in place of a redirect.
     // about.html rather than about/index.html: Netlify would 301 /about to /about/.
-    prerender: { crawlLinks: true, autoSubfolderIndex: false, routes: ['/', '/sitemap.xml', '/robots.txt'], ignore: ['/studio', '/apps', '/products/deepplanai'] }
+    prerender: { crawlLinks: true, autoSubfolderIndex: false, routes: ['/', '/in', '/sitemap.xml', '/robots.txt'], ignore: ['/studio', '/apps', '/products/deepplanai'] }
   },
   // Search engines render pages with a cap on how many files they will fetch; a page that needs
   // ~30 files can lose one and fall back to the error page. So the browser build ships few files:

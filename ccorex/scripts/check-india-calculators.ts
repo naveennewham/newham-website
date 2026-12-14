@@ -1,0 +1,75 @@
+// Checks utils/indiaCalculators.ts against hand-worked examples.
+// Run: node --experimental-strip-types scripts/check-india-calculators.ts
+import { raBill, pfEsi, gratuity, professionalTaxYear, professionalTax, materialReconciliation, cementBagsPerCum, priceEscalation, msmePayment } from '../utils/indiaCalculators.ts'
+
+let fail = 0
+const eq = (name: string, got: unknown, want: unknown) => {
+  const ok = JSON.stringify(got) === JSON.stringify(want)
+  if (!ok) fail++
+  console.log(ok ? 'ok  ' : 'FAIL', name, JSON.stringify(got), ok ? '' : `want ${JSON.stringify(want)}`)
+}
+
+// RA bill: the worked example on the DeepPMS page (40 cum at ₹4,450, TDS 1%, retention 5%).
+const ra = raBill([{ description: 'PCC 1:4:8', unit: 'cum', orderQty: 120, rate: 4450, previousQty: 60, thisQty: 40 }],
+  { gstRate: 18, tdsRate: 1, retentionRate: 5, advanceRecoveryRate: 0, gstTdsRate: 0, otherDeductions: 0 })
+eq('RA this bill value', ra.thisValue, 178000)
+eq('RA previous / cumulative', [ra.previousValue, ra.cumulativeValue], [267000, 445000])
+eq('RA GST 18% and invoice', [ra.gst, ra.invoiceTotal], [32040, 210040])
+eq('RA TDS / retention', [ra.tds, ra.retention], [1780, 8900])
+eq('RA net payable', ra.netPayable, 199360)
+const over = raBill([{ description: 'x', unit: 'nos', orderQty: 10, rate: 100, previousQty: 8, thisQty: 3 }],
+  { gstRate: 0, tdsRate: 2, retentionRate: 0, advanceRecoveryRate: 10, gstTdsRate: 2, otherDeductions: 50 })
+eq('RA over order flagged', [over.linesOverOrder, over.lines[0]!.balanceQty], [1, -1])
+eq('RA deductions: TDS 6, advance 30, GST TDS 6, other 50', [over.tds, over.advanceRecovery, over.gstTds, over.totalDeductions, over.netPayable], [6, 30, 6, 92, 208])
+
+// PF / ESI
+const p = (x: ReturnType<typeof pfEsi>) => [x.employeePf, x.employerEpf, x.eps, x.edli, x.adminCharges]
+eq('PF Basic 30,000 at ₹25,000 ceiling', p(pfEsi({ basicDa: 30000, gross: 45000, ceiling: 25000 })), [3000, 917, 2083, 125, 125])
+eq('PF Basic 30,000 at ₹15,000 ceiling (1,250 / 550)', p(pfEsi({ basicDa: 30000, gross: 45000, ceiling: 15000 })), [1800, 550, 1250, 75, 75])
+eq('PF on actual wages: 12% of 30,000, EPS capped', p(pfEsi({ basicDa: 30000, gross: 45000, ceiling: 25000, onActualWages: true })), [3600, 1517, 2083, 125, 125])
+eq('PF age 58+: no EPS, all to EPF', p(pfEsi({ basicDa: 20000, gross: 20000, ceiling: 25000, age58OrOver: true })), [2400, 2400, 0, 100, 100])
+const e = (x: ReturnType<typeof pfEsi>) => [x.esiCovered, x.esiEmployee, x.esiEmployer]
+eq('ESI gross 20,000: 150 / 650', e(pfEsi({ basicDa: 10000, gross: 20000, ceiling: 25000 })), [true, 150, 650])
+eq('ESI gross 4,500: daily ₹173, employee nil, employer 147', e(pfEsi({ basicDa: 3000, gross: 4500, ceiling: 25000 })), [true, 0, 147])
+eq('ESI gross 22,000: not covered', e(pfEsi({ basicDa: 15000, gross: 22000, ceiling: 25000 })), [false, 0, 0])
+eq('ESI gross 22,000 with disability: covered, 165 / 715', e(pfEsi({ basicDa: 15000, gross: 22000, ceiling: 25000, disability: true })), [true, 165, 715])
+
+// Gratuity
+const g = (x: ReturnType<typeof gratuity>) => [x.years, x.months, x.countedYears, x.eligible, x.amount]
+eq('Gratuity 10y 7m → 11 years: 30,000 × 15/26 × 11', g(gratuity({ basicDa: 30000, joined: '2015-01-01', left: '2025-07-31' })), [10, 7, 11, true, 190384.62])
+eq('Gratuity 10y 6m exactly → 10 years', g(gratuity({ basicDa: 26000, joined: '2015-01-01', left: '2025-06-30' })), [10, 6, 10, true, 150000])
+eq('Gratuity 4y 11m permanent: not eligible', g(gratuity({ basicDa: 30000, joined: '2021-01-01', left: '2025-11-30' })), [4, 11, 5, false, 0])
+eq('Gratuity fixed term 1y 2m → 1 year', g(gratuity({ basicDa: 30000, joined: '2025-01-01', left: '2026-02-28', fixedTerm: true })), [1, 2, 1, true, 17307.69])
+const w = gratuity({ basicDa: 20000, totalRemuneration: 60000, joined: '2016-04-01', left: '2026-03-31' })
+eq('Gratuity 50% rule: Basic 20,000 of 60,000 → wages 30,000', [w.addedBy50Rule, w.wages, w.countedYears, w.amount], [10000, 30000, 10, 173076.92])
+eq('Gratuity ceiling ₹20 lakh', [gratuity({ basicDa: 400000, joined: '2000-01-01', left: '2025-12-31' }).amount], [2000000])
+
+// Professional tax
+eq('PT Karnataka 30,000: 200 × 11 + 300', professionalTaxYear('KA', 30000).total, 2500)
+eq('PT Karnataka 24,000: nil', professionalTaxYear('KA', 24000).total, 0)
+eq('PT Maharashtra man 12,000: 2,500', professionalTaxYear('MH', 12000).total, 2500)
+eq('PT Maharashtra woman 20,000: nil', professionalTaxYear('MH', 20000, true).total, 0)
+eq('PT Tamil Nadu 10,000/month: 60,000 half-year → 930 in Sep and Mar', [professionalTax('TN', 10000, 9), professionalTax('TN', 10000, 3), professionalTax('TN', 10000, 6), professionalTaxYear('TN', 10000).total], [930, 930, 0, 1860])
+eq('PT Tamil Nadu 50,000/month: 1,250 twice', professionalTaxYear('TN', 50000).total, 2500)
+eq('PT Kerala 3,000/month: 18,000 half-year → 450 in Aug and Feb', [professionalTax('KL', 3000, 8), professionalTax('KL', 3000, 2), professionalTaxYear('KL', 3000).total], [450, 450, 900])
+eq('PT West Bengal 30,000: 150 × 12', professionalTaxYear('WB', 30000).total, 1800)
+eq('PT Madhya Pradesh 40,000: 208 × 11 + 212', professionalTaxYear('MP', 40000).total, 2500)
+eq('PT Delhi: nil', professionalTaxYear('DL', 90000).total, 0)
+
+// Material reconciliation: 100 cum PCC 1:4:8 × 3.41 + 200 cum M20 × 8.06 = 1,953 bags; consumed 2,100 − 20 − 30 = 2,050.
+eq('Cement bags per cum 1:4:8 / 1:1.5:3', [cementBagsPerCum(13), cementBagsPerCum(5.5)], [3.41, 8.06])
+const rc = materialReconciliation({ lines: [{ description: 'PCC', unit: 'cum', workQty: 100, coefficient: 3.41 }, { description: 'RCC', unit: 'cum', workQty: 200, coefficient: 8.06 }],
+  issued: 2100, returned: 20, atSite: 30, variationPct: 3, issueRate: 420, penalMultiple: 2 })
+eq('Reco theoretical / consumed / limits', [rc.theoretical, rc.consumed, rc.upper, rc.lower], [1953, 2050, 2011.59, 1894.41])
+eq('Reco excess 38.41 bags × 420 × 2', [rc.excess, rc.recovery, rc.status, rc.variancePct], [38.41, 32264.4, 'excess', 4.97])
+// Escalation: (1 Cr − 20 L) × 85% = 68 L; materials 50% × 8% = 2,72,000; labour 30% × 5% = 1,02,000.
+const es = priceEscalation({ workDone: 10000000, exclusions: 2000000, variablePct: 85, components: [{ name: 'Materials', pct: 50, base: 150, current: 162 }, { name: 'Labour', pct: 30, base: 400, current: 420 }] })
+eq('Escalation W and total', [es.w, es.components.map((c) => c.amount), es.total], [6800000, [272000, 102000], 374000])
+// MSME: accepted 10 Jan 2027, 60 days agreed → capped at 45 → due 24 Feb; paid 25 May = 90 days late at 3 × 6.25%.
+const ms = msmePayment({ amount: 500000, accepted: '2027-01-10', agreedDays: 60, paid: '2027-05-25', bankRatePct: 6.25 })
+eq('MSME due / days late / rate', ms.valid ? [ms.allowedDays, ms.due, ms.daysLate, ms.interestRatePct, ms.deductionMoves, ms.paidFy] : null, [45, '2027-02-24', 90, 18.75, true, 'FY 2027-28'])
+eq('MSME interest ~23,430 (2 monthly rests + 29 days)', ms.valid ? Math.round(ms.interest) : null, 23430)
+eq('MSME no agreement: 15 days, on time', (() => { const m = msmePayment({ amount: 1000, accepted: '2026-12-01', agreedDays: 0, paid: '2026-12-16', bankRatePct: 6.25 }); return m.valid ? [m.allowedDays, m.daysLate, m.interest] : null })(), [15, 0, 0])
+
+console.log(fail ? `\n${fail} FAILED` : '\nall passed')
+process.exit(fail ? 1 : 0)

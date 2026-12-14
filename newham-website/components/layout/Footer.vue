@@ -5,7 +5,7 @@
         <img src="~/assets/Newham_Logo_white.png" alt="Newham" class="h-7 w-auto" width="110" height="28" loading="lazy" />
         <p class="mt-4 text-sm leading-relaxed">Newham Solutions Pte. Ltd. builds CCorex construction software and provides specialist M&amp;E engineers and engineering services to construction businesses in Singapore and India.</p>
         <p class="mt-4 text-sm"><a :href="`mailto:${email}`" class="font-semibold text-white hover:text-cyan-400">{{ email }}</a></p>
-        <p class="mt-1 text-sm"><a href="tel:+6598804197" class="font-semibold text-white hover:text-cyan-400">+65 9880 4197</a></p>
+        <p class="mt-1 text-sm"><a href="tel:+6587848588" class="font-semibold text-white hover:text-cyan-400">+65 8784 8588</a></p>
       </div>
       <div>
         <h2 class="text-sm font-semibold text-white">CCorex software</h2>
@@ -13,6 +13,7 @@
           <li v-for="a in ccorexApps" :key="a.slug"><a :href="ccorexAppUrl(a.slug)" target="_blank" rel="noopener" class="hover:text-white">{{ a.name }}</a></li>
           <li><a :href="CCOREX_SIGNIN_URL" class="hover:text-white">Sign in to CCorex</a></li>
           <li><a :href="CCOREX_URL" target="_blank" rel="noopener" class="hover:text-white">ccorex.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a></li>
+          <li><a :href="CCOREX_INDIA_URL" target="_blank" rel="noopener" class="hover:text-white">CCorex India <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a></li>
         </ul>
       </div>
       <div>
@@ -39,7 +40,7 @@
           <li><NuxtLink to="/appointment" class="hover:text-white">Book a discovery call</NuxtLink></li>
         </ul>
         <p class="mt-6 text-sm leading-relaxed"><span class="font-semibold text-white">Singapore</span><br />101 Kitchener Road, #03-14<br />Jalan Besar Plaza, Singapore 208511<br />Newham Solutions Pte. Ltd. · UEN 202346654E</p>
-        <p class="mt-3 text-sm leading-relaxed"><span class="font-semibold text-white">Chennai, India</span><br />Perungudi, OMR</p>
+        <p class="mt-3 text-sm leading-relaxed"><span class="font-semibold text-white">Chennai, India</span><br />Perungudi, OMR<br /><a :href="CCOREX_INDIA_URL" class="hover:text-white">CCorex for India</a></p>
       </div>
     </div>
     <div class="border-t border-white/10">
@@ -56,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL } from '~/data/ccorex'
+import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL, CCOREX_INDIA_URL } from '~/data/ccorex'
 const email = 'admin@newhamtech.com'
 const year = new Date().getFullYear()
 const { openSettings } = useConsent()
