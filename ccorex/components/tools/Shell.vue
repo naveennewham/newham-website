@@ -22,13 +22,25 @@
           <i class="fa-solid fa-circle-info mt-0.5" aria-hidden="true"></i>
           <span>{{ disclaimer }} Nothing you enter leaves your browser or is saved.</span>
         </p>
-        <!-- Demo prompt next to the result: most visitors leave once they have their number. -->
-        <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-brand-200 bg-brand-50 p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p class="font-semibold text-ink-900">Working this out for the whole team every month?</p>
-            <p class="mt-1 text-sm text-ink-600">DeepHR runs Singapore payroll with CPF and SDL, and keeps every employee’s leave balance up to date. See it in a 30-minute demo.</p>
+        <!-- Next to the result, where most visitors leave once they have their number: a free tracker
+             (low-commitment lead) and the DeepHR demo for teams that do this every month. -->
+        <div class="mt-6 grid gap-5 lg:grid-cols-2">
+          <GuideDownloadGate
+            file="/downloads/leave-and-ot-tracker-singapore.xlsx"
+            title="Leave and overtime tracker for your whole team (Excel)"
+            intro="Annual leave balances and monthly overtime for every employee, with MOM's formulas built in. Free; tell us where to send updates."
+            cta="Get the free tracker"
+            :guide="slug"
+            :source="toolPath(tool)"
+            :app="{ name: 'DeepHR', slug: 'deephr' }"
+          />
+          <div class="flex flex-col justify-between gap-4 rounded-2xl border border-brand-200 bg-brand-50 p-5 shadow-card">
+            <div>
+              <p class="font-semibold text-ink-900">Working this out for the whole team every month?</p>
+              <p class="mt-1 text-sm text-ink-600">DeepHR runs Singapore payroll with CPF and SDL, and keeps every employee’s leave balance up to date. See it in a 30-minute demo.</p>
+            </div>
+            <NuxtLink to="/contact?app=deephr" class="btn-primary self-start" @click="track('demo', 'tool_result')">Book a 30-minute demo</NuxtLink>
           </div>
-          <NuxtLink to="/contact?app=deephr" class="btn-primary shrink-0" @click="track('demo', 'tool_result')">Book a 30-minute demo</NuxtLink>
         </div>
       </div>
     </section>

@@ -2,6 +2,7 @@
 export const QUICK_BOOK_SERVICES = [
   'Sprinkler hydraulic calculations',
   'Fire protection design',
+  'SCDF / FSSD submission drawings',
   'BOQ & estimation',
   'Shop drawings & BIM',
   'Engineering talent outsourcing',

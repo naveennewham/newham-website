@@ -13,7 +13,7 @@
     </div>
 
     <form v-else class="mt-4 space-y-3" novalidate @submit.prevent="submit">
-      <p class="text-sm text-ink-600">Tell us where to send updates and the file is yours.</p>
+      <p class="text-sm text-ink-600">{{ intro ?? 'Tell us where to send updates and the file is yours.' }}</p>
       <!-- Honeypot for bots: hidden from people and screen readers. -->
       <input v-model="form.website_url" type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
       <div>
@@ -33,7 +33,7 @@
         <span>I agree that Newham Solutions Pte. Ltd. may email me about CCorex, under the PDPA. See our <NuxtLink to="/privacy" class="font-semibold text-brand-700 underline">privacy policy</NuxtLink>; unsubscribe any time.</span>
       </label>
       <p v-if="error" class="text-xs font-medium text-rose-600" role="alert">{{ error }}</p>
-      <button type="submit" class="btn-primary w-full" :disabled="sending">{{ sending ? 'Sending…' : 'Get the template' }}</button>
+      <button type="submit" class="btn-primary w-full" :disabled="sending">{{ sending ? 'Sending…' : (cta ?? 'Get the template') }}</button>
     </form>
   </div>
 </template>
@@ -43,7 +43,8 @@
 // Forms email) as form "template_download"; the file link appears once it is accepted.
 // Not sent to GA as generate_lead: downloads are not enquiries and must not count as conversions
 // (GA's enhanced measurement already records the file_download).
-const props = defineProps<{ file: string; title: string; guide: string; app?: { name: string; slug: string } | null }>()
+// `source` is the page the download sits on (default: the guide at /resources/<guide>); `cta` relabels the button.
+const props = defineProps<{ file: string; title: string; guide: string; app?: { name: string; slug: string } | null; source?: string; cta?: string; intro?: string }>()
 const form = reactive({ name: '', email: '', company: '', consent: false, website_url: '' })
 const sending = ref(false)
 const done = ref(false)
@@ -56,7 +57,7 @@ async function submit() {
   if (!form.consent) { error.value = 'Please tick the box so we can email you.'; return }
   sending.value = true
   try {
-    await $fetch('/api/lead', { method: 'POST', body: { ...form, form: 'template_download', subject: `Download: ${props.title}`, message: `Downloaded from /resources/${props.guide}`, ...$track.attribution() } })
+    await $fetch('/api/lead', { method: 'POST', body: { ...form, form: 'template_download', subject: `Download: ${props.title}`, message: `Downloaded from ${props.source ?? `/resources/${props.guide}`}`, ...$track.attribution() } })
     done.value = true
   } catch {
     error.value = 'Something went wrong. Please try again, or email admin@newhamtech.com.'

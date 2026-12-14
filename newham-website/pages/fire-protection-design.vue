@@ -59,6 +59,7 @@ const steps = [
 
 const related = [
   { to: '/sprinkler-hydraulic-calculation-services', eyebrow: 'Just the calculations?', title: 'Sprinkler hydraulic calculation services', text: 'Remote-area, node-by-node calculations, demand against supply and fire pump duty for your own layout.', cta: 'Hydraulic calculations' },
+  { to: '/fssd-submission-services', eyebrow: 'Submitting to SCDF?', title: 'FSSD submission drawings', text: 'Fire protection plans, calculations and replies to SCDF comments, ready for your QP to submit.', cta: 'FSSD submissions' },
   { to: '/guides/sprinkler-hydraulic-calculations', eyebrow: 'Guide', title: 'Sprinkler hydraulic calculations explained', text: 'What a hydraulic calculation checks, step by step, and what the reviewer looks for.', cta: 'Read the guide' },
   { to: '/guides/wet-and-dry-riser-requirements-singapore', eyebrow: 'Guide', title: 'Wet and dry riser requirements', text: 'When the SCDF Fire Code requires a dry or wet rising main, and the landing valve and breeching inlet rules.', cta: 'Read the guide' },
   { to: '/boq-estimation-services', eyebrow: 'Also from Newham', title: 'BOQ & estimation services', text: 'Take-offs, priced BOQs and tender support for fire protection and other M&E trades.', cta: 'BOQ services' },
