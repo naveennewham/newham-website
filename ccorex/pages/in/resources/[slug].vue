@@ -34,6 +34,7 @@
             <p class="mt-2 font-semibold text-ink-900">{{ app.name }}</p>
             <p class="mt-1 text-sm text-ink-600">{{ app.summary }}</p>
             <NuxtLink :to="`/in/products/${app.slug}`" class="mt-4 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-900">See {{ app.name }} <i class="fa-solid fa-arrow-right ml-1 mt-1 text-xs" aria-hidden="true"></i></NuxtLink>
+            <NuxtLink v-if="solution" :to="indiaSolutionPath(solution)" class="mt-2 block text-sm font-semibold text-brand-700 hover:text-brand-900">{{ solution.name }} for contractors <i class="fa-solid fa-arrow-right ml-1 text-xs" aria-hidden="true"></i></NuxtLink>
           </div>
           <div v-if="tool" class="card">
             <p class="eyebrow">Free calculator</p>
@@ -67,6 +68,7 @@
 <script setup lang="ts">
 import { indiaApps } from '~/data/india'
 import { indiaTools, indiaToolPath } from '~/data/indiaTools'
+import { indiaSolutions, indiaSolutionPath } from '~/data/indiaSolutions'
 definePageMeta({ layout: 'india' })
 
 const route = useRoute()
@@ -85,6 +87,15 @@ const app = computed(() => {
   const s = g?.related?.replace(/^\/in\/products\//, '')
   return s ? indiaApps.find((a) => a.slug === s) : undefined
 })
+// Guide → the search-led solution page it supports (passes rank from guides to buyer pages).
+const solutionFor: Record<string, string> = {
+  'ra-bill-in-construction': 'ra-bill-software', 'measurement-book-construction': 'ra-bill-software', 'retention-money-construction-india': 'ra-bill-software',
+  'tds-on-contractor-payments': 'ra-bill-software', 'gst-on-works-contract': 'ra-bill-software',
+  'cement-reconciliation-statement': 'construction-cost-control-software', 'price-escalation-clause-construction': 'construction-cost-control-software', 'msme-45-day-payment-rule-contractors': 'construction-cost-control-software',
+  'principal-employer-contract-labour-compliance': 'construction-payroll-software', 'pf-calculation-india': 'construction-payroll-software',
+  'gratuity-calculation-new-labour-code': 'construction-payroll-software', 'professional-tax-tamil-nadu': 'construction-payroll-software'
+}
+const solution = indiaSolutions.find((s) => s.slug === solutionFor[slug])
 const tool = computed(() => (g?.tool ? indiaTools.find((t) => t.slug === g.tool) : undefined))
 const parts = computed(() => {
   const html = g?.html ?? ''

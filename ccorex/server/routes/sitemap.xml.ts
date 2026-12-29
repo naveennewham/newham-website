@@ -4,9 +4,10 @@ import { apps } from '../../data/apps'
 import { solutionPages } from '../../data/solutions'
 import { tools } from '../../data/tools'
 import { indiaTools } from '../../data/indiaTools'
+import { indiaSolutions } from '../../data/indiaSolutions'
 
 const SOLUTIONS = solutionPages.filter((s) => s.slug !== 'estimating').map((s) => `/solutions/${s.slug}`)
-const STATIC = ['/', '/products', '/estimating/fire-protection', '/estimating/acmv', '/estimating/elv', '/estimating/electrical', '/estimating/plumbing-sanitary', '/estimating/a-and-a', '/compare/costx-cubicost-alternative', '/solutions/construction-software-singapore', ...SOLUTIONS, '/platform', '/solutions', '/industries', '/integrations', '/pricing', '/resources', '/tools', ...tools.map((t) => `/tools/${t.slug}`), '/faq', '/about', '/contact', '/privacy', '/in', '/in/products/deeppms', '/in/products/deephr', '/in/products/deepassist', '/in/contact', '/in/tools', '/in/resources', ...indiaTools.map((t) => `/in/tools/${t.slug}`)]
+const STATIC = ['/', '/products', '/estimating/fire-protection', '/estimating/acmv', '/estimating/elv', '/estimating/electrical', '/estimating/plumbing-sanitary', '/estimating/a-and-a', '/compare/costx-cubicost-alternative', '/solutions/construction-software-singapore', ...SOLUTIONS, '/platform', '/solutions', '/industries', '/integrations', '/pricing', '/resources', '/tools', ...tools.map((t) => `/tools/${t.slug}`), '/faq', '/about', '/contact', '/privacy', '/in', '/in/products/deeppms', '/in/products/deephr', '/in/products/deepassist', '/in/contact', '/in/tools', '/in/resources', ...indiaTools.map((t) => `/in/tools/${t.slug}`), ...indiaSolutions.map((s) => `/in/solutions/${s.slug}`)]
 
 // <lastmod> for a fixed page: the last change to its page file (exact, folder index, or the
 // dynamic [param] file that renders it), else the build date.
