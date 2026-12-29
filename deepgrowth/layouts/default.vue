@@ -6,6 +6,11 @@
       <slot />
     </main>
     <Footer />
-    <UiConsentBanner site="deepgrowthtech.com" />
+    <UiConsentBanner :site="host" />
+
   </div>
 </template>
+
+<script setup lang="ts">
+const host = new URL(useRuntimeConfig().public.siteUrl as string).hostname
+</script>

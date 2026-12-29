@@ -4,13 +4,13 @@
       <div class="container-site py-16 sm:py-20">
         <p class="eyebrow-dark">Legal</p>
         <h1 class="mt-3 text-4xl font-extrabold text-white sm:text-5xl">Privacy policy</h1>
-        <p class="lead-dark mt-4 max-w-2xl">How Newham Solutions Pte. Ltd. handles personal data on deepgrowthtech.com.</p>
+        <p class="lead-dark mt-4 max-w-2xl">How Newham Solutions Pte. Ltd. handles personal data on {{ host }}.</p>
       </div>
     </section>
     <section class="section">
       <div class="container-site prose-legal max-w-3xl">
         <h2>Who we are</h2>
-        <p>deepgrowthtech.com is run by Newham Solutions Pte. Ltd. (“Newham”, “we”). DeepGrowth is a Newham product. For anything about your personal data, contact our Data Protection Officer at <a href="mailto:admin@newhamtech.com">admin@newhamtech.com</a>.</p>
+        <p>{{ host }} is run by Newham Solutions Pte. Ltd. (“Newham”, “we”). DeepGrowth is a Newham product. For anything about your personal data, contact our Data Protection Officer at <a href="mailto:admin@newhamtech.com">admin@newhamtech.com</a>.</p>
 
         <h2>What we collect</h2>
         <ul>
@@ -46,11 +46,12 @@
 </template>
 
 <script setup lang="ts">
+const host = new URL(useRuntimeConfig().public.siteUrl as string).hostname
 useSeoMeta({
   title: 'Privacy policy: how DeepGrowth handles personal data',
   ogTitle: 'Privacy policy | DeepGrowth',
-  ogDescription: 'How Newham Solutions Pte. Ltd. handles personal data on deepgrowthtech.com.',
-  description: 'How Newham Solutions Pte. Ltd. collects, uses and protects personal data on deepgrowthtech.com, including cookies and enquiry forms.'
+  ogDescription: `How Newham Solutions Pte. Ltd. handles personal data on ${host}.`,
+  description: `How Newham Solutions Pte. Ltd. collects, uses and protects personal data on ${host}, including cookies and enquiry forms.`
 })
 useHead({ link: [{ rel: 'canonical', href: `${useRuntimeConfig().public.siteUrl}/privacy` }] })
 </script>

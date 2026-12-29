@@ -5,7 +5,7 @@
         <p class="eyebrow">DeepGrowth</p>
         <h2 class="h-section mt-3">Website, AI marketing and lead generation in one package</h2>
         <p class="lead mt-4">DeepGrowth is our second product. The team that builds and markets our own sites builds your website, brings the right visitors to it and turns them into enquiries.</p>
-        <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="btn-primary mt-8">Visit deepgrowthtech.com <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>
+        <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="btn-primary mt-8">Visit {{ DEEPGROWTH_HOST }} <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
       <ul class="grid gap-4">
         <li v-for="(s, i) in deepgrowthServices" :key="s.slug">
@@ -16,7 +16,7 @@
               <span class="mt-1 flex items-center gap-2 text-lg font-bold text-ink-900">{{ s.name }}<span v-if="s.ai" class="chip-ai">AI</span></span>
               <span class="mt-1 block text-sm leading-relaxed text-ink-600">{{ s.summary }}</span>
             </span>
-            <i class="fa-solid fa-arrow-up-right-from-square mt-1 text-xs text-ink-400" aria-hidden="true"></i><span class="sr-only"> (opens deepgrowthtech.com in a new tab)</span>
+            <i class="fa-solid fa-arrow-up-right-from-square mt-1 text-xs text-ink-400" aria-hidden="true"></i><span class="sr-only"> (opens {{ DEEPGROWTH_HOST }} in a new tab)</span>
           </a>
         </li>
       </ul>
@@ -25,5 +25,5 @@
 </template>
 
 <script setup lang="ts">
-import { DEEPGROWTH_URL, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
+import { DEEPGROWTH_URL, DEEPGROWTH_HOST, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
 </script>

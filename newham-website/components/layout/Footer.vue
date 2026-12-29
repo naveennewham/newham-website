@@ -18,7 +18,7 @@
         <h2 class="mt-8 text-sm font-semibold text-white">DeepGrowth</h2>
         <ul class="mt-4 space-y-2.5 text-sm">
           <li v-for="s in deepgrowthServices" :key="s.slug"><a :href="deepgrowthServiceUrl(s.slug)" target="_blank" rel="noopener" class="hover:text-white">{{ s.name }}</a></li>
-          <li><a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="hover:text-white">deepgrowthtech.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a></li>
+          <li><a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="hover:text-white">{{ DEEPGROWTH_HOST }} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a></li>
         </ul>
       </div>
       <div>
@@ -64,7 +64,7 @@
 
 <script setup lang="ts">
 import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL, CCOREX_INDIA_URL } from '~/data/ccorex'
-import { DEEPGROWTH_URL, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
+import { DEEPGROWTH_URL, DEEPGROWTH_HOST, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
 const email = 'admin@newhamtech.com'
 const year = new Date().getFullYear()
 const { openSettings } = useConsent()

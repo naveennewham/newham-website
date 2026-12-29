@@ -1,5 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-// DeepGrowth (deepgrowthtech.com): same foundation as ../ccorex — see ../DESIGN_SYSTEM.md.
+// DeepGrowth: same foundation as ../ccorex — see ../DESIGN_SYSTEM.md.
 import { execSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { subsetIcons, usedIcons } from './scripts/icons.mjs'
@@ -18,6 +18,9 @@ function pageDates(): Record<string, string> {
   } catch {}
   return dates
 }
+// The site's address. deepgrowth.newhamtech.com for now; to move to its own domain later,
+// change it here (or set SITE_URL in the build shell) and in ../newham-website/data/deepgrowth.ts.
+const SITE_URL = (process.env.SITE_URL || 'https://deepgrowth.newhamtech.com').replace(/\/$/, '')
 const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap'
 export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss'],
@@ -37,7 +40,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#062a33' },
         { property: 'og:site_name', content: 'DeepGrowth' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:image', content: 'https://deepgrowthtech.com/images/og-deepgrowth.jpg' },
+        { property: 'og:image', content: `${SITE_URL}/images/og-deepgrowth.jpg` },
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
@@ -62,12 +65,12 @@ export default defineNuxtConfig({
     public: {
       // Day this build was made; the sitemap uses it as lastmod.
       buildDate: new Date().toISOString().slice(0, 10),
-      siteUrl: 'https://deepgrowthtech.com',
+      siteUrl: SITE_URL,
       newhamUrl: process.env.NEWHAM_BASE_URL || 'https://newhamtech.com',
       ccorexUrl: 'https://ccorex.com',
       // Google tags load only after consent, and only when these are set
       // (NUXT_PUBLIC_GA_ID = G-…, NUXT_PUBLIC_ADS_ID = AW-…, NUXT_PUBLIC_ADS_LEAD_LABEL).
-      // None is set yet: create the GA4 property and Clarity project for deepgrowthtech.com first.
+      // None is set yet: create the GA4 property and Clarity project for the site first.
       gaId: '',
       apolloAppId: '',
       adsId: '',

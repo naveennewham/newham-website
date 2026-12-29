@@ -100,7 +100,7 @@
         </li>
         <!-- Shown from xl up, where the row has room (it tightens there: xl:gap-4, xl:gap-0). Below xl it is in the mobile menu, the footer and on the home page. -->
         <li class="hidden xl:block">
-          <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-ink-700 hover:text-ink-900">DeepGrowth<span class="sr-only"> (opens deepgrowthtech.com in a new tab)</span></a>
+          <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-ink-700 hover:text-ink-900">DeepGrowth<span class="sr-only"> (opens {{ DEEPGROWTH_HOST }} in a new tab)</span></a>
         </li>
         <li v-for="l in links" :key="l.to">
           <NuxtLink :to="l.to" class="whitespace-nowrap rounded-lg px-3 py-2 xl:px-2.5 text-sm font-medium text-ink-700 hover:text-ink-900" active-class="!text-brand-700">{{ l.label }}</NuxtLink>
@@ -147,7 +147,7 @@
         <div class="mt-4 border-t border-ink-100 pt-4">
           <div class="flex items-center justify-between">
             <p class="eyebrow">DeepGrowth</p>
-            <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-700">deepgrowthtech.com <i class="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i></a>
+            <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-700">{{ DEEPGROWTH_HOST }} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i></a>
           </div>
           <ul class="mt-3 grid gap-2">
             <li v-for="s in deepgrowthServices" :key="s.slug">
@@ -170,7 +170,7 @@
 
 <script setup lang="ts">
 import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL, CCOREX_INDIA_URL } from '~/data/ccorex'
-import { DEEPGROWTH_URL, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
+import { DEEPGROWTH_URL, DEEPGROWTH_HOST, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
 
 const open = ref(false)
 const menu = ref(false)

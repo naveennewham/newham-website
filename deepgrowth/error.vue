@@ -20,12 +20,13 @@ const props = defineProps<{ error: { statusCode?: number } }>()
 const is404 = computed(() => props.error?.statusCode === 404)
 // error.vue renders in place of app.vue, so app.vue's titleTemplate does not apply here.
 // noindex only for real 404s (any other error can be a file that failed to load in a crawler).
+const host = new URL(useRuntimeConfig().public.siteUrl as string).hostname
 useHead({ titleTemplate: '%s | DeepGrowth' })
 useSeoMeta({
   title: is404.value ? 'Page not found' : 'This page could not be loaded',
   description: is404.value
-    ? 'We could not find that page on deepgrowthtech.com. It may have moved when we updated the site. Go to the homepage or book a discovery call.'
-    : 'This deepgrowthtech.com page could not be loaded. Please try again in a moment, or go to the homepage.',
+    ? `We could not find that page on ${host}. It may have moved when we updated the site. Go to the homepage or book a discovery call.`
+    : `This ${host} page could not be loaded. Please try again in a moment, or go to the homepage.`,
   robots: is404.value ? 'noindex' : undefined
 })
 </script>

@@ -1,6 +1,8 @@
-// DeepGrowth as presented on newhamtech.com. Detail lives on deepgrowthtech.com —
-// every service links out to https://deepgrowthtech.com/services/<slug>.
-export const DEEPGROWTH_URL = 'https://deepgrowthtech.com'
+// DeepGrowth as presented on newhamtech.com. Detail lives on the DeepGrowth site —
+// every service links out to <DEEPGROWTH_URL>/services/<slug>. Subdomain for now; change
+// this one line when DeepGrowth moves to its own domain.
+export const DEEPGROWTH_URL = 'https://deepgrowth.newhamtech.com'
+export const DEEPGROWTH_HOST = new URL(DEEPGROWTH_URL).hostname
 
 export interface DeepGrowthService {
   slug: string

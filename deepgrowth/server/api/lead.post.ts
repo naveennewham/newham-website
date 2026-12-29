@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
   let firstTouch: Record<string, unknown> = {}
   try { firstTouch = JSON.parse(getCookie(event, 'mk_ft') ?? '{}') } catch { firstTouch = {} }
   const form = str(body.form, 60) ?? 'contact'
-  const site = new URL(cfg.public.siteUrl ?? 'https://deepgrowthtech.com').hostname
+  const site = new URL(cfg.public.siteUrl ?? 'https://deepgrowth.newhamtech.com').hostname
   const lead = {
     name, email,
     mobile: str(body.phone, 50),
