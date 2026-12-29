@@ -22,8 +22,8 @@
           <span>{{ disclaimer }} Nothing you enter leaves your browser or is saved.</span>
         </p>
         <div class="mt-6 grid gap-5" :class="billing ? 'lg:grid-cols-2 lg:items-start' : ''">
-          <!-- Free workbook for the billing calculators: a smaller step than a demo (template_download lead, India workspace). -->
-          <GuideDownloadGate v-if="billing" file="/downloads/ra-bill-retention-material-reconciliation-india.xlsx" title="Full billing workbook: RA bill, retention register and cement/steel reconciliation (Excel)" cta="Get the free workbook" :guide="slug" :source="indiaToolPath(tool)" region="IN" :app="null" />
+          <!-- Free Excel beside every calculator: a smaller step than a demo (template_download lead, India workspace). -->
+          <GuideDownloadGate v-if="billing" :file="tool.download!.file" :title="tool.download!.title" :cta="tool.download!.cta" :guide="slug" :source="indiaToolPath(tool)" region="IN" :app="null" />
           <div class="flex flex-col gap-4 rounded-2xl border border-brand-200 bg-brand-50 p-5 shadow-card sm:flex-row sm:items-center sm:justify-between" :class="billing ? 'lg:flex-col lg:items-start' : ''">
             <div>
               <p class="font-semibold text-ink-900">{{ nudge.title }}</p>
@@ -84,7 +84,7 @@ const props = defineProps<{
   cta: { eyebrow: string; text: string; label: string }
 }>()
 const tool = indiaTools.find((t) => t.slug === props.slug)!
-const billing = ['ra-bill-calculator', 'material-reconciliation-calculator', 'price-escalation-calculator', 'msme-payment-calculator'].includes(props.slug)
+const billing = !!tool.download
 const others = indiaTools.filter((t) => t.slug !== props.slug)
 const { $track } = useNuxtApp() as unknown as { $track?: { event?: (n: string, p: Record<string, string>) => void } }
 const track = (target: string, location: string) => $track?.event?.('cta_click', { location, tool: props.slug, target })

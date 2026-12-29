@@ -93,7 +93,10 @@ const solutionFor: Record<string, string> = {
   'tds-on-contractor-payments': 'ra-bill-software', 'gst-on-works-contract': 'ra-bill-software',
   'cement-reconciliation-statement': 'construction-cost-control-software', 'price-escalation-clause-construction': 'construction-cost-control-software', 'msme-45-day-payment-rule-contractors': 'construction-cost-control-software',
   'principal-employer-contract-labour-compliance': 'construction-payroll-software', 'pf-calculation-india': 'construction-payroll-software',
-  'gratuity-calculation-new-labour-code': 'construction-payroll-software', 'professional-tax-tamil-nadu': 'construction-payroll-software'
+  'gratuity-calculation-new-labour-code': 'construction-payroll-software', 'professional-tax-tamil-nadu': 'construction-payroll-software',
+  'salary-slip-format-india': 'construction-payroll-software', 'overtime-rules-india': 'construction-payroll-software',
+  'rate-analysis-construction': 'construction-cost-control-software', 'bar-bending-schedule': 'construction-cost-control-software',
+  'daily-progress-report-construction': 'construction-cost-control-software', 'work-order-format-construction': 'ra-bill-software'
 }
 const solution = indiaSolutions.find((s) => s.slug === solutionFor[slug])
 const tool = computed(() => (g?.tool ? indiaTools.find((t) => t.slug === g.tool) : undefined))

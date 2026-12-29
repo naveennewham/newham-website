@@ -304,3 +304,99 @@ export function msmePayment(i: MsmeInput) {
   return { valid: true as const, allowedDays, due: due.toISOString().slice(0, 10), daysLate, interestRatePct: r2(rate * 100), interest,
     deductionMoves, bookedFy: fyLabel(bookedFy), paidFy: fyLabel(paidFy) }
 }
+
+// ── Overtime (Code on Wages / Factories Act / Shops & Establishments Acts) ──────────
+// Overtime is paid at twice the ordinary rate of wages. Ordinary rate = Basic + DA (+ retaining
+// allowance) for the month ÷ (working days in the month basis × normal hours a day).
+export interface OtInput { monthlyWages: number; otHours: number; daysBasis: number; hoursPerDay: number; multiplier: number }
+export function overtimePay(i: OtInput) {
+  const days = pos(i.daysBasis) || 26; const hrs = pos(i.hoursPerDay) || 8; const mult = pos(i.multiplier) || 2
+  const hourly = pos(i.monthlyWages) / (days * hrs)
+  const otRate = hourly * mult
+  return { hourly: r2(hourly), daily: r2(pos(i.monthlyWages) / days), otRate: r2(otRate), otPay: r2(otRate * pos(i.otHours)) }
+}
+
+// ── Leave encashment ─────────────────────────────────────────────────────────────
+// Encashment = (Basic + DA) ÷ days basis × leave days. Tax-free part on retirement or resignation for a
+// non-government employee = least of: amount received, ₹25,00,000, 10 months' average salary, and
+// leave at 30 days a completed year (less leave taken or encashed in service) × average monthly salary ÷ 30.
+export const LEAVE_ENCASH_EXEMPT_LIMIT = 2500000
+export interface LeaveEncashInput { basicDa: number; leaveDays: number; daysBasis: number; avgSalary10m: number; completedYears: number; leaveUsedInService: number; onExit: boolean }
+export function leaveEncashment(i: LeaveEncashInput) {
+  const days = pos(i.daysBasis) || 30
+  const amount = r2((pos(i.basicDa) / days) * pos(i.leaveDays))
+  if (!i.onExit) return { amount, exempt: 0, taxable: amount, limits: null }
+  const avg = pos(i.avgSalary10m) || pos(i.basicDa)
+  const entitledDays = Math.max(0, Math.floor(pos(i.completedYears)) * 30 - pos(i.leaveUsedInService))
+  const cashEquivalent = r2(Math.min(entitledDays, pos(i.leaveDays)) * avg / 30)
+  const limits = { received: amount, statutory: LEAVE_ENCASH_EXEMPT_LIMIT, tenMonths: r2(avg * 10), cashEquivalent }
+  const exempt = r2(Math.min(limits.received, limits.statutory, limits.tenMonths, limits.cashEquivalent))
+  return { amount, exempt, taxable: r2(amount - exempt), limits }
+}
+
+// ── Concrete (nominal mix) ───────────────────────────────────────────────────────
+// Dry volume = wet × 1.54; each ingredient = dry × its share; cement 1,440 kg/m³ in 50 kg bags.
+export const NOMINAL_MIXES: Record<string, [number, number, number]> = { M10: [1, 3, 6], M15: [1, 2, 4], M20: [1, 1.5, 3], M25: [1, 1, 2] }
+export const CFT_PER_M3 = 35.3147
+export interface ConcreteInput { volume: number; mix: string; wastagePct: number; wcRatio: number }
+export function concreteQty(i: ConcreteInput) {
+  const [c, s, a] = NOMINAL_MIXES[i.mix] ?? NOMINAL_MIXES.M20!
+  const parts = c + s + a
+  const wet = pos(i.volume) * (1 + pos(i.wastagePct) / 100)
+  const dry = wet * 1.54
+  const cementM3 = (dry * c) / parts
+  const cementKg = cementM3 * 1440
+  return {
+    wet: r2(wet), dry: r2(dry), ratio: `${c} : ${s} : ${a}`,
+    cementBags: r2(cementKg / 50), cementKg: r2(cementKg),
+    sandM3: r2((dry * s) / parts), sandCft: r2(((dry * s) / parts) * CFT_PER_M3),
+    aggregateM3: r2((dry * a) / parts), aggregateCft: r2(((dry * a) / parts) * CFT_PER_M3),
+    waterL: r2(cementKg * pos(i.wcRatio))
+  }
+}
+
+// ── Steel bar weight ─────────────────────────────────────────────────────────────
+// kg per metre = D² ÷ 162 (D in mm; from π/4 × D² × 7,850 kg/m³). Standard bar length 12 m.
+export const BAR_DIAS = [6, 8, 10, 12, 16, 20, 25, 28, 32, 36, 40]
+export const steelKgPerM = (d: number) => (pos(d) ** 2) / 162
+export function steelWeight(rows: { dia: number; bars: number; length: number }[]) {
+  const lines = rows.map((r) => {
+    const kgm = steelKgPerM(r.dia); const len = pos(r.bars) * pos(r.length)
+    return { ...r, kgPerM: r2(kgm), totalLength: r2(len), kg: r2(kgm * len) }
+  })
+  const kg = r2(lines.reduce((s, l) => s + l.kg, 0))
+  return { lines, kg, tonnes: Math.round(kg) / 1000 }
+}
+
+// ── Brickwork ────────────────────────────────────────────────────────────────────
+// Bricks = wall volume ÷ volume of one brick with 10 mm mortar. Mortar = wall − bricks without mortar,
+// × 1.33 for dry volume. Cement and sand from the mortar ratio (1 : n).
+export const BRICK_SIZES: Record<string, { label: string; l: number; w: number; h: number }> = {
+  modular: { label: 'Modular 190 × 90 × 90 mm', l: 0.19, w: 0.09, h: 0.09 },
+  conventional: { label: 'Conventional 230 × 110 × 75 mm', l: 0.23, w: 0.11, h: 0.075 }
+}
+export interface BrickInput { length: number; height: number; thickness: number; openings: number; size: string; mortarRatio: number; wastagePct: number }
+export function brickwork(i: BrickInput) {
+  const b = BRICK_SIZES[i.size] ?? BRICK_SIZES.modular!
+  const vol = Math.max(0, pos(i.length) * pos(i.height) * pos(i.thickness) - pos(i.openings))
+  const withMortar = (b.l + 0.01) * (b.w + 0.01) * (b.h + 0.01)
+  const bricksNet = vol / withMortar
+  const bricks = Math.ceil(bricksNet * (1 + pos(i.wastagePct) / 100))
+  const wetMortar = Math.max(0, vol - bricksNet * b.l * b.w * b.h)
+  const dryMortar = wetMortar * 1.33
+  const n = pos(i.mortarRatio) || 6
+  const cementKg = (dryMortar / (1 + n)) * 1440
+  return { volume: r2(vol), bricksPerM3: Math.round(1 / withMortar), bricks, wetMortar: r2(wetMortar), dryMortar: r2(dryMortar),
+    cementBags: r2(cementKg / 50), sandM3: r2((dryMortar * n) / (1 + n)), sandCft: r2(((dryMortar * n) / (1 + n)) * CFT_PER_M3) }
+}
+
+// ── Plaster ──────────────────────────────────────────────────────────────────────
+// Wet volume = area × thickness, plus an allowance for uneven surfaces and wastage; dry = wet × 1.27.
+export interface PlasterInput { area: number; thicknessMm: number; ratio: number; allowancePct: number }
+export function plasterQty(i: PlasterInput) {
+  const wet = pos(i.area) * (pos(i.thicknessMm) / 1000) * (1 + pos(i.allowancePct) / 100)
+  const dry = wet * 1.27
+  const n = pos(i.ratio) || 4
+  const cementKg = (dry / (1 + n)) * 1440
+  return { wet: r2(wet), dry: r2(dry), cementBags: r2(cementKg / 50), cementKg: r2(cementKg), sandM3: r2((dry * n) / (1 + n)), sandCft: r2(((dry * n) / (1 + n)) * CFT_PER_M3) }
+}
