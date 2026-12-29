@@ -1,6 +1,6 @@
 ---
 title: "Cement Reconciliation Statement: Format, Coefficients and Recovery"
-seo_title: "Cement Reconciliation Statement: Format and Example"
+seo_title: "Cement Reconciliation Format (Free Excel Template)"
 description: "How to prepare a cement and steel reconciliation statement for client-issued material: theoretical vs actual use, permissible variation and recovery."
 slug: cement-reconciliation-statement
 date: 2026-12-09
@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: [cement reconciliation statement, cement consumption statement, material reconciliation in construction, steel reconciliation statement, cement consumption per cum, theoretical consumption of cement, free issue material reconciliation, cement recovery penal rate]
 related: /in/products/deeppms
 tool: material-reconciliation-calculator
+download:
+  file: /downloads/ra-bill-retention-material-reconciliation-india.xlsx
+  title: "Full billing workbook: RA bill, retention register and cement/steel reconciliation (Excel)"
 faq:
   - q: "What is a cement reconciliation statement?"
     a: "It is a statement comparing the cement the client issued to the contractor with the cement that should have been used for the work done. Theoretical consumption comes from the work quantities and standard coefficients, and actual consumption is cement issued less cement returned and cement still at site."

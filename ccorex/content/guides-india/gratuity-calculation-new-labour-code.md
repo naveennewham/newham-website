@@ -1,6 +1,6 @@
 ---
 title: "Gratuity Calculation Under the New Labour Code (2026)"
-seo_title: "Gratuity Calculation Under the New Labour Code"
+seo_title: "Gratuity Formula as per New Labour Code (15/26)"
 description: "Gratuity under the Code on Social Security: the 15/26 formula, six-month rule, one year for fixed-term staff, the 50% wages rule and ₹20 lakh cap."
 slug: gratuity-calculation-new-labour-code
 date: 2026-12-09

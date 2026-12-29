@@ -1,6 +1,6 @@
 ---
 title: "Price Escalation Clause in Construction: 10CC Formula and Example"
-seo_title: "Price Escalation Clause in Construction: 10CC Formula"
+seo_title: "Price Escalation Bill in Construction: 10CC Formula"
 description: "How price variation (escalation) clauses work in Indian construction contracts: the CPWD 10CC formula, indices, exclusions, recovery, and a worked example."
 slug: price-escalation-clause-construction
 date: 2026-12-09

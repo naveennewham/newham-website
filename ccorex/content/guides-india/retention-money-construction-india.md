@@ -1,6 +1,6 @@
 ---
 title: "Retention Money in Construction: Deduction, DLP and Release"
-seo_title: "Retention Money in Construction India: DLP and Release"
+seo_title: "What Is Retention Money (Retainage) in Construction?"
 description: "How retention money is deducted from RA bills in India, release after the defect liability period, bank guarantees in lieu, and how to track it."
 slug: retention-money-construction-india
 date: 2026-12-09
@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: [retention money in construction, retention money deduction, retention money release, defect liability period construction, retention in ra bill, bank guarantee in lieu of retention, security deposit construction contract, retention money gst]
 related: /in/products/deeppms
 tool: ra-bill-calculator
+download:
+  file: /downloads/ra-bill-retention-material-reconciliation-india.xlsx
+  title: "Full billing workbook: RA bill, retention register and cement/steel reconciliation (Excel)"
 faq:
   - q: "What is retention money in construction?"
     a: "Retention money is a part of each RA bill that the client holds back as security that the contractor will complete the work and rectify defects. It remains the contractor's money and is released at the stages the contract sets."

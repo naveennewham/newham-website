@@ -1,6 +1,6 @@
 ---
 title: "Principal Employer Liability for Contract Labour: PF, ESI and Wages"
-seo_title: "Principal Employer Compliance for Contract Labour"
+seo_title: "PF & ESI Rules for Contract Labour: Principal Employer"
 description: "Principal employer liability for a labour contractor's PF, ESI and wages under the Labour Codes, and the monthly checks before paying a labour bill."
 slug: principal-employer-contract-labour-compliance
 date: 2026-12-09
