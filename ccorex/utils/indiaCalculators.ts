@@ -400,3 +400,95 @@ export function plasterQty(i: PlasterInput) {
   const cementKg = (dry / (1 + n)) * 1440
   return { wet: r2(wet), dry: r2(dry), cementBags: r2(cementKg / 50), cementKg: r2(cementKg), sandM3: r2((dry * n) / (1 + n)), sandCft: r2(((dry * n) / (1 + n)) * CFT_PER_M3) }
 }
+
+// ── Income tax, new regime (s.115BAC slabs from Finance Act 2025, AY 2026-27 onwards) ─────────
+// Rebate (s.87A): tax nil up to ₹12 lakh total income, with marginal relief just above it.
+// Surcharge 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore (new-regime cap), with marginal relief.
+// Health and education cess 4%. Salaried: ₹75,000 standard deduction.
+export const NEW_REGIME_SLABS: { upTo: number | null; rate: number }[] = [
+  { upTo: 400000, rate: 0 }, { upTo: 800000, rate: 0.05 }, { upTo: 1200000, rate: 0.1 }, { upTo: 1600000, rate: 0.15 },
+  { upTo: 2000000, rate: 0.2 }, { upTo: 2400000, rate: 0.25 }, { upTo: null, rate: 0.3 }
+]
+export const NEW_REGIME = { standardDeduction: 75000, rebateLimit: 1200000, cess: 0.04 }
+const SURCHARGE: { above: number; rate: number }[] = [{ above: 20000000, rate: 0.25 }, { above: 10000000, rate: 0.15 }, { above: 5000000, rate: 0.1 }]
+const slabTax = (income: number) => {
+  let tax = 0; let lower = 0
+  for (const s of NEW_REGIME_SLABS) {
+    const top = s.upTo ?? Infinity
+    if (income > lower) tax += (Math.min(income, top) - lower) * s.rate
+    lower = top
+  }
+  return tax
+}
+const taxWithSurcharge = (income: number): { tax: number; surcharge: number } => {
+  const tax = slabTax(income)
+  const band = SURCHARGE.find((b) => income > b.above)
+  if (!band) return { tax, surcharge: 0 }
+  const atThreshold = taxWithSurcharge(band.above)
+  const capped = Math.min(tax * (1 + band.rate), atThreshold.tax + atThreshold.surcharge + (income - band.above))
+  return { tax, surcharge: Math.max(0, capped - tax) }
+}
+export function incomeTaxNew(taxableIncome: number) {
+  const income = Math.floor(pos(taxableIncome))
+  const beforeRebate = slabTax(income)
+  let tax = beforeRebate
+  let rebate = 0
+  if (income <= NEW_REGIME.rebateLimit) { rebate = tax; tax = 0 } else if (tax > income - NEW_REGIME.rebateLimit) { rebate = tax - (income - NEW_REGIME.rebateLimit); tax = income - NEW_REGIME.rebateLimit }
+  const surcharge = income > 5000000 ? taxWithSurcharge(income).surcharge : 0
+  const cess = (tax + surcharge) * NEW_REGIME.cess
+  return { taxable: income, beforeRebate: Math.round(beforeRebate), rebate: Math.round(rebate), surcharge: Math.round(surcharge), cess: Math.round(cess), total: Math.round(tax + surcharge + cess) }
+}
+
+// ── CTC to in-hand salary (new regime) ───────────────────────────────────────────────
+// CTC = gross salary + employer PF (if in CTC) + gratuity provision 15/26 of a month's basic per year (if in CTC)
+// + employer ESI 3.25% where gross is up to ₹21,000 a month.
+export interface CtcInput { ctc: number; basicPct: number; pf: 'ceiling' | 'full' | 'none'; employerPfInCtc: boolean; gratuityInCtc: boolean; state: string; female?: boolean }
+export function ctcToInHand(i: CtcInput) {
+  const ctc = pos(i.ctc)
+  const basicM = ctc * Math.min(100, pos(i.basicPct)) / 100 / 12
+  const pfWage = i.pf === 'none' ? 0 : i.pf === 'ceiling' ? Math.min(basicM, EPF_CEILING_NEW) : basicM
+  const pfM = Math.round(0.12 * pfWage)
+  const employerPf = i.employerPfInCtc ? pfM * 12 : 0
+  const gratuity = i.gratuityInCtc ? Math.round(basicM * 12 * 15 / 26 / 12) : 0
+  let rest = ctc - employerPf - gratuity
+  let grossM = rest / 12
+  let esiEmployeeM = 0; let esiEmployerM = 0
+  if (grossM / (1 + ESI_RATES.employer) <= ESI_RATES.ceiling && grossM > 0) {
+    grossM = grossM / (1 + ESI_RATES.employer)
+    esiEmployerM = Math.ceil(ESI_RATES.employer * grossM)
+    esiEmployeeM = Math.ceil(ESI_RATES.employee * grossM)
+  }
+  grossM = r2(Math.max(0, grossM))
+  const grossA = r2(grossM * 12)
+  const pt = professionalTaxYear(i.state, grossM, !!i.female).total
+  const tax = incomeTaxNew(Math.max(0, grossA - NEW_REGIME.standardDeduction))
+  const deductionsA = pfM * 12 + esiEmployeeM * 12 + pt + tax.total
+  const inHandA = r2(grossA - deductionsA)
+  return {
+    basicM: r2(basicM), grossM, grossA, employerPf, gratuity, esiEmployerA: esiEmployerM * 12,
+    employeePfA: pfM * 12, esiEmployeeA: esiEmployeeM * 12, pt, tax, deductionsA: r2(deductionsA),
+    inHandA, inHandM: r2(inHandA / 12)
+  }
+}
+
+// ── House construction cost (built-up area × your rate) and thumb-rule materials ──────────
+// Thumb rules per sq ft of built-up area for an RCC-framed house; estimates only, a BOQ from drawings is exact.
+export const HOUSE_THUMB_RULES = { cementBags: 0.4, steelKg: 4, sandCft: 1.816, aggregateCft: 1.35, bricks: 8 }
+export interface HouseInput { areaPerFloor: number; floors: number; ratePerSqft: number; extrasPct: number; rates?: { cement?: number; steel?: number; sand?: number; aggregate?: number; brick?: number } }
+export function houseCost(i: HouseInput) {
+  const area = r2(pos(i.areaPerFloor) * Math.max(1, Math.floor(pos(i.floors)) || 1))
+  const base = r2(area * pos(i.ratePerSqft))
+  const extras = r2(base * pos(i.extrasPct) / 100)
+  const t = HOUSE_THUMB_RULES
+  const q = { cementBags: Math.ceil(area * t.cementBags), steelKg: Math.ceil(area * t.steelKg), sandCft: Math.ceil(area * t.sandCft), aggregateCft: Math.ceil(area * t.aggregateCft), bricks: Math.ceil(area * t.bricks) }
+  const r = i.rates ?? {}
+  const lines = [
+    { key: 'cement', name: 'Cement', qty: q.cementBags, unit: 'bags', rate: pos(r.cement ?? 0) },
+    { key: 'steel', name: 'Steel', qty: q.steelKg, unit: 'kg', rate: pos(r.steel ?? 0) },
+    { key: 'sand', name: 'Sand', qty: q.sandCft, unit: 'cft', rate: pos(r.sand ?? 0) },
+    { key: 'aggregate', name: 'Aggregate', qty: q.aggregateCft, unit: 'cft', rate: pos(r.aggregate ?? 0) },
+    { key: 'brick', name: 'Bricks', qty: q.bricks, unit: 'nos', rate: pos(r.brick ?? 0) }
+  ].map((l) => ({ ...l, amount: r2(l.qty * l.rate) }))
+  const materials = r2(lines.reduce((s, l) => s + l.amount, 0))
+  return { area, base, extras, total: r2(base + extras), perFloor: r2((base + extras) / Math.max(1, Math.floor(pos(i.floors)) || 1)), quantities: q, lines, materials }
+}

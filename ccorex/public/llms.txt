@@ -88,13 +88,15 @@ For construction contractors in India. Delivered by Newham Technological Solutio
 - [PF and ESI calculator](https://ccorex.com/in/tools/pf-esi-calculator): Employee and employer PF, EPS, EDLI, admin charges and ESI for a month.
 - [Gratuity calculator](https://ccorex.com/in/tools/gratuity-calculator): Gratuity under the Code on Social Security: 15/26 formula, fixed-term staff after one year and the 50% wages rule.
 - [Professional tax calculator](https://ccorex.com/in/tools/professional-tax-calculator): Professional tax month by month for 14 states.
+- [CTC to in-hand salary calculator](https://ccorex.com/in/tools/salary-calculator): take-home pay from CTC after PF, ESI, professional tax and new-regime income tax (₹75,000 standard deduction, nil tax up to ₹12 lakh).
+- [House construction cost calculator](https://ccorex.com/in/tools/construction-cost-calculator): cost from built-up area × your rate per sq ft, with thumb-rule cement, steel, sand, aggregate and bricks.
 - [Concrete calculator](https://ccorex.com/in/tools/concrete-calculator): cement bags, sand, aggregate and water for M10, M15, M20 and M25 nominal mixes (dry volume × 1.54).
 - [Steel weight calculator](https://ccorex.com/in/tools/steel-weight-calculator): TMT bar weight by diameter, D²/162 kg per metre, per 12 m bar and for a bar list.
 - [Brick calculator](https://ccorex.com/in/tools/brick-calculator): bricks, mortar, cement and sand for a wall (500 modular bricks per m³ with 10 mm joints).
 - [Plaster calculator](https://ccorex.com/in/tools/plaster-calculator): cement and sand for 6, 12, 15 or 20 mm plaster (dry volume × 1.27).
 - [Overtime calculator](https://ccorex.com/in/tools/overtime-calculator): overtime at twice the ordinary rate, Basic + DA ÷ 26 ÷ 8.
 - [Leave encashment calculator](https://ccorex.com/in/tools/leave-encashment-calculator): encashment from Basic + DA, and the tax-free part on retirement or resignation (₹25 lakh limit).
-- [Free Excel templates](https://ccorex.com/in/templates): work order format, rate analysis, bar bending schedule, DPR, material quantities, RA bill and retention, contractor TDS and MSME payment tracker, salary slip and register, overtime and leave register, gratuity register, contract labour compliance tracker.
+- [Free Excel templates](https://ccorex.com/in/templates): work order format, rate analysis, bar bending schedule, DPR, material quantities, RA bill and retention, price escalation bill, contractor TDS and MSME payment tracker, salary slip and register, overtime and leave register, gratuity register, contract labour compliance tracker.
 - [Free billing workbook (Excel)](https://ccorex.com/in/tools/ra-bill-calculator): RA bill with TDS, GST TDS and retention, a retention register with DLP dates, and cement/steel reconciliation.
 
 ### Guides for Indian contractors

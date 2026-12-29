@@ -468,7 +468,51 @@ def gratuity():
     wb.save(DL / 'gratuity-register-india.xlsx')
 
 
+# ── 9. Price escalation (10CC-type) ───────────────────────────────────────────
+def escalation():
+    wb = Workbook()
+    ws = wb.active
+    ws.title = 'Escalation'
+    title(ws, 'Price escalation bill (10CC-type price variation)', f'V = W × X% × (Li − Lo) ÷ Lo for each component. Use the formula and shares in your contract. From {SITE}/resources/price-escalation-clause-construction')
+    field(ws, 4, 'Period', 'Q3 FY 2026-27')
+    field(ws, 5, 'Value of work done in the period (₹)', 10000000, RS)
+    field(ws, 6, 'Less: excluded items (₹)', 2000000, RS)
+    field(ws, 7, 'Share of work value that varies (%)', 0.85, '0%')
+    ws.cell(row=8, column=1, value='W (value used in the formula)').font = BOLD
+    put(ws, 8, 2, '=ROUND(MAX(0,B5-B6)*B7,2)', CALC, RS, True)
+    ws.column_dimensions['A'].width = 38
+    header(ws, 10, ['Component', 'Share X%', 'Index used', 'Base index Lo', 'Average index Li', 'Change %', 'Escalation (₹)'], [38, 10, 26, 13, 14, 11, 16])
+    sample = [('Materials (excluding cement and steel)', 0.5, 'WPI, all commodities', 150, 162), ('Labour', 0.3, 'CPI for industrial workers', 400, 420), ('POL (fuel)', 0.05, 'WPI, fuel', 140, 133)]
+    first, n = 11, 8
+    for r in range(first, first + n):
+        s_ = sample[r - first] if r - first < len(sample) else (None,) * 5
+        for i, v in enumerate(s_, start=1):
+            put(ws, r, i, v, INPUT, '0%' if i == 2 else ('0.00' if i in (4, 5) else None))
+        put(ws, r, 6, f'=IF(OR(A{r}="",D{r}=0),"",(E{r}-D{r})/D{r})', CALC, '0.00%')
+        put(ws, r, 7, f'=IF(F{r}="","",ROUND($B$8*B{r}*F{r},0))', CALC, RS)
+    last = first + n - 1
+    put(ws, last + 1, 1, 'Total (negative = recovery from contractor)', CALC, bold=True)
+    put(ws, last + 1, 2, f'=SUM(B{first}:B{last})', CALC, '0%', True)
+    put(ws, last + 1, 7, f'=SUM(G{first}:G{last})', CALC, RS, True)
+    ws.cell(row=last + 3, column=1, value='Shares should not exceed 100%; the balance is the part of work value that does not vary.').font = GREY
+
+    ix = wb.create_sheet('Index log')
+    title(ix, 'Index log', 'Record the published index for each month; Li is the average for the period.')
+    header(ix, 4, ['Month', 'Materials index', 'Labour index', 'Fuel index', 'Source / notes'], [12, 15, 14, 12, 34])
+    for r in range(5, 41):
+        for i in range(1, 6):
+            put(ix, r, i, None, INPUT, '0.00' if 2 <= i <= 4 else None)
+    put(ix, 41, 1, 'Average', CALC, bold=True)
+    for col in 'BCD':
+        put(ix, 41, ' BCD'.index(col) + 1, f'=IFERROR(AVERAGE({col}5:{col}40),"")', CALC, '0.00', True)
+    notes(wb, ['Price escalation template from CCorex: ' + SITE + '/resources/price-escalation-clause-construction',
+               'Follow the escalation clause, component shares, indices, exclusions and base date in your own contract. CPWD revised clause 10CC in 2023; other employers use their own versions.',
+               'Free calculator: ' + SITE + '/tools/price-escalation-calculator',
+               'DeepPMS keeps the certified value of work for each period beside the contract, ready for escalation claims: ccorex.com/in/products/deeppms'])
+    wb.save(DL / 'price-escalation-bill-format.xlsx')
+
+
 if __name__ == '__main__':
-    for f in (salary, dpr, bbs, rate_analysis, work_order, labour, payments, gratuity):
+    for f in (salary, dpr, bbs, rate_analysis, work_order, labour, payments, gratuity, escalation):
         f()
     print('written')
