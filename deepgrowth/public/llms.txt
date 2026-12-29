@@ -1,0 +1,31 @@
+# DeepGrowth
+
+> DeepGrowth is a package from Newham Solutions Pte. Ltd. that combines website development, AI marketing and lead generation, delivered by one team for businesses in Singapore and India. Tagline: Deeper roots. Higher growth.
+
+## Services
+- [Website development](https://deepgrowth.newhamtech.com/services/website-development): design and build of fast, mobile-first, search-ready websites with enquiry forms, plus updates and care after launch.
+- [AI marketing](https://deepgrowth.newhamtech.com/services/ai-marketing): SEO, AI search visibility, content, paid ads, social posts and email outreach. AI is used for research, drafts and analysis; a person reviews everything before it is published or sent.
+- [Lead generation](https://deepgrowth.newhamtech.com/services/lead-generation): landing pages, enquiry forms, consent-based source tracking, a lead list, follow-up sequences and a monthly report of enquiries by source.
+
+## How it works
+- [Process](https://deepgrowth.newhamtech.com/how-it-works): discovery call, audit and plan, build, reach, monthly review.
+- Pricing is quoted after the discovery call, based on scope. DeepGrowth does not guarantee a number of leads or a search ranking.
+
+## Where
+- [Singapore](https://deepgrowth.newhamtech.com/singapore): Newham Solutions Pte. Ltd., UEN 202346654E, 101 Kitchener Road, #03-14, Jalan Besar Plaza, Singapore 208511.
+- [Chennai](https://deepgrowth.newhamtech.com/chennai): delivery team at 3rd Floor, Plot no. 21, Perungudi, OMR, Chennai, Tamil Nadu 600096, India.
+
+## Industries
+- [Construction and engineering](https://deepgrowth.newhamtech.com/industries/construction-and-engineering)
+- [B2B software and services](https://deepgrowth.newhamtech.com/industries/b2b-software-and-services)
+- [Local service businesses](https://deepgrowth.newhamtech.com/industries/local-service-businesses)
+
+## Guides
+- [AI search visibility](https://deepgrowth.newhamtech.com/guides/ai-search-visibility): how to help AI assistants find and quote a business.
+- [Website lead generation checklist](https://deepgrowth.newhamtech.com/guides/website-lead-generation-checklist): 12 things a site needs to produce enquiries.
+- [SEO or Google Ads first?](https://deepgrowth.newhamtech.com/guides/seo-or-google-ads-first): how a small business should choose.
+- [How to track where leads come from](https://deepgrowth.newhamtech.com/guides/track-where-leads-come-from): UTM links, first touch and consent.
+
+## Company
+- [About](https://deepgrowth.newhamtech.com/about): DeepGrowth is a product of Newham, which also builds CCorex construction software (https://ccorex.com).
+- [Contact](https://deepgrowth.newhamtech.com/contact): admin@newhamtech.com, +65 8784 8588.

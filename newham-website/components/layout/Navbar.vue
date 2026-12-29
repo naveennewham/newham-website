@@ -1,16 +1,16 @@
 <template>
   <header class="sticky top-0 z-50 border-b border-ink-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
-    <nav class="container-site flex h-16 items-center justify-between gap-6" aria-label="Main">
+    <nav class="container-site flex h-16 items-center justify-between gap-6 xl:gap-4" aria-label="Main">
       <NuxtLink to="/" class="flex shrink-0 items-center" aria-label="Newham Solutions Pte. Ltd. home">
         <img src="/newham-logo.png" alt="Newham" class="h-7 w-auto dark:hidden" width="110" height="28" />
         <img src="/newham-logo-white.png" alt="Newham" class="hidden h-7 w-auto dark:block" width="110" height="28" />
       </NuxtLink>
 
-      <ul class="hidden items-center gap-1 lg:flex">
+      <ul class="hidden items-center gap-1 lg:flex xl:gap-0">
         <li ref="menuRef" class="relative" @mouseenter="menu = true" @mouseleave="menu = false">
           <button
             type="button"
-            class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-700 hover:text-ink-900"
+            class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 xl:px-2.5 text-sm font-medium text-ink-700 hover:text-ink-900"
             :aria-expanded="menu"
             aria-controls="ccorex-menu"
             @click="menu = !menu"
@@ -98,12 +98,16 @@
             </div>
           </div>
         </li>
+        <!-- Shown from xl up, where the row has room (it tightens there: xl:gap-4, xl:gap-0). Below xl it is in the mobile menu, the footer and on the home page. -->
+        <li class="hidden xl:block">
+          <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-ink-700 hover:text-ink-900">DeepGrowth<span class="sr-only"> (opens {{ DEEPGROWTH_HOST }} in a new tab)</span></a>
+        </li>
         <li v-for="l in links" :key="l.to">
-          <NuxtLink :to="l.to" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-700 hover:text-ink-900" active-class="!text-brand-700">{{ l.label }}</NuxtLink>
+          <NuxtLink :to="l.to" class="whitespace-nowrap rounded-lg px-3 py-2 xl:px-2.5 text-sm font-medium text-ink-700 hover:text-ink-900" active-class="!text-brand-700">{{ l.label }}</NuxtLink>
         </li>
       </ul>
 
-      <div class="hidden items-center gap-2 lg:flex">
+      <div class="hidden items-center gap-2 lg:flex xl:gap-1">
         <UiThemeToggle class="mr-1" />
         <NuxtLink to="/contact" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-700 hover:text-ink-900">Contact</NuxtLink>
         <NuxtLink to="/appointment" class="btn-primary whitespace-nowrap py-2.5">Book a discovery call</NuxtLink>
@@ -140,6 +144,23 @@
             </li>
           </ul>
         </div>
+        <div class="mt-4 border-t border-ink-100 pt-4">
+          <div class="flex items-center justify-between">
+            <p class="eyebrow">DeepGrowth</p>
+            <a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-700">{{ DEEPGROWTH_HOST }} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i></a>
+          </div>
+          <ul class="mt-3 grid gap-2">
+            <li v-for="s in deepgrowthServices" :key="s.slug">
+              <a :href="deepgrowthServiceUrl(s.slug)" target="_blank" rel="noopener" class="flex items-center gap-2.5 rounded-xl border border-ink-100 p-2 hover:bg-ink-50">
+                <span class="icon-tile h-9 w-9 shrink-0"><i :class="s.icon" aria-hidden="true"></i></span>
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-semibold text-ink-900">{{ s.name }}</span>
+                  <span class="block truncate text-[11px] text-ink-500">{{ s.stage }}</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
         <div class="mt-4 flex items-center justify-between border-t border-ink-100 pt-4"><span class="text-sm font-medium text-ink-700">Theme</span><UiThemeToggle /></div>
         <NuxtLink to="/appointment" class="btn-primary mt-4 w-full">Book a discovery call</NuxtLink>
       </div>
@@ -149,6 +170,7 @@
 
 <script setup lang="ts">
 import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL, CCOREX_INDIA_URL } from '~/data/ccorex'
+import { DEEPGROWTH_URL, DEEPGROWTH_HOST, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
 
 const open = ref(false)
 const menu = ref(false)
