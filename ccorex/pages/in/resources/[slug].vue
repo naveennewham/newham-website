@@ -28,6 +28,7 @@
           <div v-if="parts[1]" class="guide-body" v-html="parts[1]"></div>
         </article>
         <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
+          <GuideDownloadGate v-if="g.download" :file="g.download.file" :title="g.download.title" :guide="g.slug" :source="`/in/resources/${g.slug}`" region="IN" :app="app ? { name: app.name, slug: app.slug } : null" />
           <div v-if="app" class="card">
             <p class="eyebrow">Related product</p>
             <p class="mt-2 font-semibold text-ink-900">{{ app.name }}</p>

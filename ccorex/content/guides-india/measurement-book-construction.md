@@ -1,6 +1,6 @@
 ---
 title: "Measurement Book in Construction: How to Record MB Entries for RA Bills"
-seo_title: "Measurement Book (MB) in Construction: Entries and Format"
+seo_title: "Measurement Book in Construction Billing: MB Format"
 description: "How a measurement book works in Indian construction: L × B × D entries, signatures, check measurement, the abstract, the RA bill and common disputes."
 slug: measurement-book-construction
 date: 2026-12-09
@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: ["measurement book in construction", "measurement book format", "mb book civil engineering", "how to write measurement book", "check measurement", "measurement sheet for ra bill", "abstract of cost ra bill", "mb entries pwd", "measurement book rules"]
 related: "/in/products/deeppms"
 tool: "ra-bill-calculator"
+download:
+  file: /downloads/ra-bill-retention-material-reconciliation-india.xlsx
+  title: "Full billing workbook: RA bill, retention register and cement/steel reconciliation (Excel)"
 faq:
   - q: "What is a measurement book in construction?"
     a: "A measurement book (MB) is the record of the quantities of work actually done on site, item by item, with the date, location, dimensions and quantity of each entry, signed by the people who took the measurements. It is the basis for every RA bill and the final bill."

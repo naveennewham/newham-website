@@ -8,7 +8,7 @@
       <a :href="file" download class="btn-primary mt-3 w-full"><i class="fa-solid fa-download text-xs" aria-hidden="true"></i> Download</a>
       <div v-if="app" class="mt-4 border-t border-ink-100 pt-4">
         <p class="text-sm text-ink-700">Doing this every month? See how {{ app.name }} handles it on one of your own projects.</p>
-        <NuxtLink :to="`/contact?app=${app.slug}`" class="mt-2 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-900">Book a 30-minute demo <i class="fa-solid fa-arrow-right ml-1 mt-1 text-xs" aria-hidden="true"></i></NuxtLink>
+        <NuxtLink :to="`${region === 'IN' ? '/in/contact' : '/contact'}?app=${app.slug}`" class="mt-2 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-900">Book a 30-minute demo <i class="fa-solid fa-arrow-right ml-1 mt-1 text-xs" aria-hidden="true"></i></NuxtLink>
       </div>
     </div>
 
@@ -30,7 +30,7 @@
       </div>
       <label class="flex gap-2 text-[11px] leading-snug text-ink-600">
         <input v-model="form.consent" type="checkbox" class="mt-0.5 h-3.5 w-3.5 shrink-0 accent-brand-700" />
-        <span>I agree that Newham Solutions Pte. Ltd. may email me about CCorex, under the PDPA. See our <NuxtLink to="/privacy" class="font-semibold text-brand-700 underline">privacy policy</NuxtLink>; unsubscribe any time.</span>
+        <span>I agree that Newham Solutions Pte. Ltd. may email me about CCorex, under the {{ region === 'IN' ? 'DPDP Act' : 'PDPA' }}. See our <NuxtLink to="/privacy" class="font-semibold text-brand-700 underline">privacy policy</NuxtLink>; unsubscribe any time.</span>
       </label>
       <p v-if="error" class="text-xs font-medium text-rose-600" role="alert">{{ error }}</p>
       <button type="submit" class="btn-primary w-full" :disabled="sending">{{ sending ? 'Sending…' : (cta ?? 'Get the template') }}</button>
@@ -44,7 +44,7 @@
 // Not sent to GA as generate_lead: downloads are not enquiries and must not count as conversions
 // (GA's enhanced measurement already records the file_download).
 // `source` is the page the download sits on (default: the guide at /resources/<guide>); `cta` relabels the button.
-const props = defineProps<{ file: string; title: string; guide: string; app?: { name: string; slug: string } | null; source?: string; cta?: string; intro?: string }>()
+const props = defineProps<{ file: string; title: string; guide: string; app?: { name: string; slug: string } | null; source?: string; cta?: string; intro?: string; region?: 'IN' }>()
 const form = reactive({ name: '', email: '', company: '', consent: false, website_url: '' })
 const sending = ref(false)
 const done = ref(false)
@@ -57,7 +57,7 @@ async function submit() {
   if (!form.consent) { error.value = 'Please tick the box so we can email you.'; return }
   sending.value = true
   try {
-    await $fetch('/api/lead', { method: 'POST', body: { ...form, form: 'template_download', subject: `Download: ${props.title}`, message: `Downloaded from ${props.source ?? `/resources/${props.guide}`}`, ...$track.attribution() } })
+    await $fetch('/api/lead', { method: 'POST', body: { ...form, form: 'template_download', subject: `Download: ${props.title}`, message: `Downloaded from ${props.source ?? `/resources/${props.guide}`}`, ...(props.region ? { region: props.region } : {}), ...$track.attribution() } })
     done.value = true
   } catch {
     error.value = 'Something went wrong. Please try again, or email admin@newhamtech.com.'

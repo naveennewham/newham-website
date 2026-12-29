@@ -1,6 +1,6 @@
 ---
 title: "RA Bill in Construction: Format, Deductions and a Worked Example"
-seo_title: "RA Bill in Construction: Format, Deductions, Example"
+seo_title: "RA Bill Format in Excel: Deductions and Example"
 description: "What a running account (RA) bill is, how the abstract and deductions work, GST, TDS, retention and advance recovery, with a worked example in rupees."
 slug: ra-bill-in-construction
 date: 2026-12-09
@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: [ra bill in construction, running account bill, ra bill format, ra bill format in excel, how to prepare ra bill, ra bill deductions, abstract of ra bill, ra bill vs final bill, running bill construction india]
 related: /in/products/deeppms
 tool: ra-bill-calculator
+download:
+  file: /downloads/ra-bill-retention-material-reconciliation-india.xlsx
+  title: "Full billing workbook: RA bill, retention register and cement/steel reconciliation (Excel)"
 faq:
   - q: "What is an RA bill in construction?"
     a: "A running account (RA) bill is an interim bill raised during the work, usually monthly or at agreed stages, for the quantity of work done since the last bill. It is valued at the contract rates and is paid on account, subject to adjustment in the final bill."

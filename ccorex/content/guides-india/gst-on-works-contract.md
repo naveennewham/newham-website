@@ -1,6 +1,6 @@
 ---
 title: "GST on Works Contract in India: Rate, RA Bills, ITC and GST TDS"
-seo_title: "GST on Works Contract: Rate, RA Bills and ITC"
+seo_title: "GST on Works Contract: 18% Rate, RA Bills and ITC"
 description: "GST on works contracts in India: what counts as one, the 18% rate, invoicing on RA bills, input tax credit rules and 2% GST TDS on government work."
 slug: gst-on-works-contract
 date: 2026-12-09
@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: ["gst on works contract", "works contract gst rate", "gst rate on construction contract", "gst on ra bill", "itc on works contract", "gst tds on works contract", "section 51 gst tds", "sac 9954 gst rate", "gst on government works contract"]
 related: "/in/products/deeppms"
 tool: "ra-bill-calculator"
+download:
+  file: /downloads/ra-bill-retention-material-reconciliation-india.xlsx
+  title: "Full billing workbook: RA bill, retention register and cement/steel reconciliation (Excel)"
 faq:
   - q: "What is a works contract under GST?"
     a: "It is a contract for building, constructing, fitting out, repairing, maintaining, renovating or commissioning immovable property where goods are transferred in the course of the work. GST law treats it as a supply of services, so the whole contract value is taxed at the works contract rate."
