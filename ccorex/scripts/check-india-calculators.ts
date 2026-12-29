@@ -1,6 +1,6 @@
 // Checks utils/indiaCalculators.ts against hand-worked examples.
 // Run: node --experimental-strip-types scripts/check-india-calculators.ts
-import { raBill, pfEsi, gratuity, professionalTaxYear, professionalTax, materialReconciliation, cementBagsPerCum, priceEscalation, msmePayment } from '../utils/indiaCalculators.ts'
+import { raBill, pfEsi, gratuity, professionalTaxYear, professionalTax, materialReconciliation, cementBagsPerCum, priceEscalation, msmePayment, overtimePay, leaveEncashment, concreteQty, steelWeight, brickwork, plasterQty } from '../utils/indiaCalculators.ts'
 
 let fail = 0
 const eq = (name: string, got: unknown, want: unknown) => {
@@ -70,6 +70,27 @@ const ms = msmePayment({ amount: 500000, accepted: '2027-01-10', agreedDays: 60,
 eq('MSME due / days late / rate', ms.valid ? [ms.allowedDays, ms.due, ms.daysLate, ms.interestRatePct, ms.deductionMoves, ms.paidFy] : null, [45, '2027-02-24', 90, 18.75, true, 'FY 2027-28'])
 eq('MSME interest ~23,430 (2 monthly rests + 29 days)', ms.valid ? Math.round(ms.interest) : null, 23430)
 eq('MSME no agreement: 15 days, on time', (() => { const m = msmePayment({ amount: 1000, accepted: '2026-12-01', agreedDays: 0, paid: '2026-12-16', bankRatePct: 6.25 }); return m.valid ? [m.allowedDays, m.daysLate, m.interest] : null })(), [15, 0, 0])
+
+// Overtime: ₹26,000 ÷ 26 ÷ 8 = ₹125 an hour; 2× = ₹250; 10 hours = ₹2,500.
+const ot = overtimePay({ monthlyWages: 26000, otHours: 10, daysBasis: 26, hoursPerDay: 8, multiplier: 2 })
+eq('OT hourly / rate / pay', [ot.hourly, ot.otRate, ot.otPay], [125, 250, 2500])
+// Leave encashment: ₹30,000 ÷ 30 × 20 = ₹20,000 in service (no exemption).
+eq('Leave encash in service', leaveEncashment({ basicDa: 30000, leaveDays: 20, daysBasis: 30, avgSalary10m: 0, completedYears: 0, leaveUsedInService: 0, onExit: false }).amount, 20000)
+// On exit: 330 days at ₹60,000, 10 years → received 6,60,000; 30 × 10 = 300 days → 6,00,000 exempt; 60,000 taxable.
+const le = leaveEncashment({ basicDa: 60000, leaveDays: 330, daysBasis: 30, avgSalary10m: 60000, completedYears: 10, leaveUsedInService: 0, onExit: true })
+eq('Leave encash on exit: amount / exempt / taxable', [le.amount, le.exempt, le.taxable], [660000, 600000, 60000])
+// Concrete M20, 1 m³: dry 1.54; cement 0.28 m³ = 403.2 kg = 8.06 bags; sand 0.42; aggregate 0.84; water 201.6 L at 0.5.
+const cq = concreteQty({ volume: 1, mix: 'M20', wastagePct: 0, wcRatio: 0.5 })
+eq('Concrete M20 1 m³', [cq.dry, cq.cementKg, cq.cementBags, cq.sandM3, cq.aggregateM3, cq.waterL], [1.54, 403.2, 8.06, 0.42, 0.84, 201.6])
+// Steel: 12 mm = 144 ÷ 162 = 0.89 kg/m; 10 bars × 12 m = 120 m → 106.67 kg.
+const st = steelWeight([{ dia: 12, bars: 10, length: 12 }])
+eq('Steel 12 mm 10 × 12 m', [st.lines[0]!.kgPerM, st.kg], [0.89, 106.67])
+// Brickwork, modular brick, 1 m³: 500 bricks; mortar 1 − 500 × 0.001539 = 0.2305 wet, 0.31 dry; 1:6 → 1.26 bags, 0.26 m³ sand.
+const bw = brickwork({ length: 1, height: 1, thickness: 1, openings: 0, size: 'modular', mortarRatio: 6, wastagePct: 0 })
+eq('Brickwork modular 1 m³', [bw.bricksPerM3, bw.bricks, bw.wetMortar, bw.dryMortar, bw.cementBags, bw.sandM3], [500, 500, 0.23, 0.31, 1.26, 0.26])
+// Plaster 100 m² × 12 mm, 1:4: wet 1.2, dry 1.524; cement 438.91 kg = 8.78 bags; sand 1.22 m³.
+const pl = plasterQty({ area: 100, thicknessMm: 12, ratio: 4, allowancePct: 0 })
+eq('Plaster 100 m² 12 mm 1:4', [pl.wet, pl.dry, pl.cementBags, pl.sandM3], [1.2, 1.52, 8.78, 1.22])
 
 console.log(fail ? `\n${fail} FAILED` : '\nall passed')
 process.exit(fail ? 1 : 0)
