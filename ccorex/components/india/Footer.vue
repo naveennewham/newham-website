@@ -12,6 +12,10 @@
         <ul class="mt-4 space-y-2.5 text-sm">
           <li v-for="a in indiaApps" :key="a.slug"><NuxtLink :to="a.to" class="hover:text-white">{{ a.name }}</NuxtLink></li>
         </ul>
+        <h2 class="mt-8 text-sm font-semibold text-white">Solutions</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li v-for="s in indiaSolutions" :key="s.slug"><NuxtLink :to="indiaSolutionPath(s)" class="hover:text-white">{{ s.name }}</NuxtLink></li>
+        </ul>
       </div>
       <div>
         <h2 class="text-sm font-semibold text-white">Company</h2>
@@ -41,6 +45,7 @@
 <script setup lang="ts">
 import { indiaApps, indiaCompany } from '~/data/india'
 import { indiaTools, indiaToolPath } from '~/data/indiaTools'
+import { indiaSolutions, indiaSolutionPath } from '~/data/indiaSolutions'
 const year = new Date().getFullYear()
 const { openSettings } = useConsent()
 </script>

@@ -67,6 +67,43 @@ DeepHR is also sold on its own to Singapore SMEs in any sector, especially teams
 - [SDL calculator](https://ccorex.com/tools/sdl-calculator): Skills Development Levy at 0.25% of each employee's monthly total wages, the $2 minimum and $11.25 maximum, and the total rounded down to the nearest dollar (CPF Board).
 - [Pro-rated annual leave calculator](https://ccorex.com/tools/prorated-annual-leave-calculator): MOM's (completed months ÷ 12) × entitlement formula for joiners and leavers, the 7 to 14 day table, the 3-month rule and half-day rounding.
 
+## CCorex India (ccorex.com/in)
+For construction contractors in India. Delivered by Newham Technological Solutions Pvt Ltd, Perungudi, OMR, Chennai, Tamil Nadu. Pricing on request. Demo: https://ccorex.com/in/contact · admin@newhamtech.com
+
+### Products for India
+- [DeepPMS](https://ccorex.com/in/products/deeppms): construction project management and cost control for Indian contractors. Client BOQ → zero-cost budget from unit rate analysis (URA) → vendor and labour quotes compared against it → work, labour and purchase orders → running (RA) bills checked against the order's quantity and rate → certification with TDS and retention → client claims. Anything above the budget needs the MD. Also: cement and steel reconciliation, price escalation (10CC-type), retention and DLP release, TDS and GST TDS credit matching, labour contractor PF/ESI challan check before a labour bill is paid, MSME 45-day alerts, daily progress report, material indent, goods receipt and site stock, labour muster, equipment. GST/IGST on POs, Excel reports, bills and payments export to Tally. In use at Ind Pioneer Engineering and Contracts Pvt Ltd.
+- [DeepHR India](https://ccorex.com/in/products/deephr): HR and Indian payroll. Face and GPS attendance per site (offline face punch), leave, payroll with PF (EPS, EDLI), ESI, professional tax for 14 states, LWF for 16 states, TDS under old and new regimes, Labour Codes wage definition, overtime at 2×, statutory bonus, gratuity provision; ECR, ESIC sheet, 24Q, FVU and Form 16; bank salary files and Tally payroll journal.
+- [DeepAssist](https://ccorex.com/in/products/deepassist): read-only AI assistant that answers questions from your own HR and project records, with charts and Excel or PDF exports.
+
+### Solutions for Indian contractors
+- [RA bill software](https://ccorex.com/in/solutions/ra-bill-software) (DeepPMS): running bills from vendors, labour contractors and suppliers checked against the order and certified with TDS and retention.
+- [Construction cost control software](https://ccorex.com/in/solutions/construction-cost-control-software) (DeepPMS): zero-cost budget from rate analysis, orders checked against it, MD approval above budget, BOQ vs cost vs claims per project.
+- [Construction payroll software](https://ccorex.com/in/solutions/construction-payroll-software) (DeepHR): site attendance with face and GPS, PF, ESI, PT and TDS, ECR and ESIC files, and labour contractor compliance.
+
+### Free calculators for India
+- [RA bill calculator](https://ccorex.com/in/tools/ra-bill-calculator): Running account bill from BOQ quantities: previous, this bill and cumulative, GST, TDS, retention, advance recovery and net payable. Free Excel format.
+- [Cement and steel reconciliation calculator](https://ccorex.com/in/tools/material-reconciliation-calculator): Theoretical vs actual consumption of client-issued cement and steel, the permissible variation and the recovery at the penal rate.
+- [Price escalation calculator](https://ccorex.com/in/tools/price-escalation-calculator): Price variation for a quarter under a 10CC-type clause: materials, labour and fuel indices against the base month.
+- [MSME 45-day payment calculator](https://ccorex.com/in/tools/msme-payment-calculator): Due date for a supplier bill under the MSMED Act, interest at three times the bank rate, and the tax effect.
+- [PF and ESI calculator](https://ccorex.com/in/tools/pf-esi-calculator): Employee and employer PF, EPS, EDLI, admin charges and ESI for a month.
+- [Gratuity calculator](https://ccorex.com/in/tools/gratuity-calculator): Gratuity under the Code on Social Security: 15/26 formula, fixed-term staff after one year and the 50% wages rule.
+- [Professional tax calculator](https://ccorex.com/in/tools/professional-tax-calculator): Professional tax month by month for 14 states.
+- [Free billing workbook (Excel)](https://ccorex.com/in/tools/ra-bill-calculator): RA bill with TDS, GST TDS and retention, a retention register with DLP dates, and cement/steel reconciliation.
+
+### Guides for Indian contractors
+- [RA bill in construction: format, deductions and a worked example](https://ccorex.com/in/resources/ra-bill-in-construction)
+- [Measurement book (MB) in construction billing](https://ccorex.com/in/resources/measurement-book-construction)
+- [Retention money (retainage) in construction: deduction, DLP and release](https://ccorex.com/in/resources/retention-money-construction-india)
+- [TDS on contractor payments: Section 393, GST TDS and 26AS](https://ccorex.com/in/resources/tds-on-contractor-payments)
+- [GST on works contract: 18% rate, RA bills, ITC and GST TDS](https://ccorex.com/in/resources/gst-on-works-contract)
+- [Cement reconciliation statement: format, coefficients and recovery](https://ccorex.com/in/resources/cement-reconciliation-statement)
+- [Price escalation clause: 10CC formula and example](https://ccorex.com/in/resources/price-escalation-clause-construction)
+- [MSME 45-day payment rule for contractors](https://ccorex.com/in/resources/msme-45-day-payment-rule-contractors)
+- [Principal employer liability for contract labour: PF, ESI and wages](https://ccorex.com/in/resources/principal-employer-contract-labour-compliance)
+- [PF calculation in India: employee, employer, EPS, EDLI and ESI](https://ccorex.com/in/resources/pf-calculation-india)
+- [Gratuity calculation under the new Labour Code](https://ccorex.com/in/resources/gratuity-calculation-new-labour-code)
+- [Professional tax in Tamil Nadu](https://ccorex.com/in/resources/professional-tax-tamil-nadu)
+
 ## Key pages
 - [Platform](https://ccorex.com/platform): one sign-in, users and roles managed once.
 - [Solutions by role](https://ccorex.com/solutions)
