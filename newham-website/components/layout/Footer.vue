@@ -15,6 +15,11 @@
           <li><a :href="CCOREX_URL" target="_blank" rel="noopener" class="hover:text-white">ccorex.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a></li>
           <li><a :href="CCOREX_INDIA_URL" target="_blank" rel="noopener" class="hover:text-white">CCorex India <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a></li>
         </ul>
+        <h2 class="mt-8 text-sm font-semibold text-white">DeepGrowth</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li v-for="s in deepgrowthServices" :key="s.slug"><a :href="deepgrowthServiceUrl(s.slug)" target="_blank" rel="noopener" class="hover:text-white">{{ s.name }}</a></li>
+          <li><a :href="DEEPGROWTH_URL" target="_blank" rel="noopener" class="hover:text-white">deepgrowthtech.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a></li>
+        </ul>
       </div>
       <div>
         <h2 class="text-sm font-semibold text-white">Services</h2>
@@ -46,7 +51,7 @@
     </div>
     <div class="border-t border-white/10">
       <div class="container-site flex flex-col gap-2 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {{ year }} Newham Solutions Pte. Ltd. CCorex is a product of Newham.</p>
+        <p>© {{ year }} Newham Solutions Pte. Ltd. CCorex and DeepGrowth are products of Newham.</p>
         <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <NuxtLink to="/privacy" class="hover:text-white">Privacy</NuxtLink>
           <button type="button" class="hover:text-white" @click="openSettings">Cookie settings</button>
@@ -59,6 +64,7 @@
 
 <script setup lang="ts">
 import { ccorexApps, ccorexAppUrl, CCOREX_URL, CCOREX_SIGNIN_URL, CCOREX_INDIA_URL } from '~/data/ccorex'
+import { DEEPGROWTH_URL, deepgrowthServices, deepgrowthServiceUrl } from '~/data/deepgrowth'
 const email = 'admin@newhamtech.com'
 const year = new Date().getFullYear()
 const { openSettings } = useConsent()

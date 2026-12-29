@@ -36,6 +36,9 @@
       :link-for="ccorexLink"
     />
 
+    <!-- DeepGrowth: website, AI marketing and lead generation -->
+    <HomeDeepGrowth />
+
     <!-- AI -->
     <section id="ai" class="section relative overflow-hidden bg-hero text-white">
       <div class="bg-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
