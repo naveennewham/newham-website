@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: [tds on contractor payment, tds on contractor section 393, 194c tds rate, tds on works contract, gst tds on works contract, tds on ra bill, form 26as reconciliation contractor, tds on contractor gst amount]
 related: /in/products/deeppms
 tool: ra-bill-calculator
+download:
+  file: /downloads/contractor-tds-msme-payment-tracker.xlsx
+  title: "Contractor TDS and MSME 45-day payment tracker (Excel)"
 faq:
   - q: "What is the TDS rate on contractor payments?"
     a: "Under section 393(1) of the Income-tax Act, 2025, which replaced section 194C from 1 April 2026, TDS on payments to resident contractors is 1% where the contractor is an individual or HUF and 2% for others, such as companies, firms and LLPs."

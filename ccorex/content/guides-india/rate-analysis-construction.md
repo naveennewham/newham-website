@@ -9,6 +9,9 @@ author_role: "Construction estimating and project controls specialists"
 keywords: [rate analysis in construction, rate analysis of pcc, rate analysis of brickwork, rate analysis of plaster, rate analysis format, unit rate analysis, rate analysis civil work, how to do rate analysis, rate analysis excel]
 related: /in/products/deeppms
 tool: concrete-calculator
+download:
+  file: /downloads/rate-analysis-format.xlsx
+  title: "Rate analysis format with water charges and profit and overheads (Excel)"
 faq:
   - q: "What is rate analysis in construction?"
     a: "Rate analysis works out the cost of one unit of an item of work, such as one cubic metre of PCC or one square metre of plaster, from the materials, labour, tools and plant needed for it, plus water charges and the contractor's profit and overheads."

@@ -94,6 +94,7 @@ For construction contractors in India. Delivered by Newham Technological Solutio
 - [Plaster calculator](https://ccorex.com/in/tools/plaster-calculator): cement and sand for 6, 12, 15 or 20 mm plaster (dry volume × 1.27).
 - [Overtime calculator](https://ccorex.com/in/tools/overtime-calculator): overtime at twice the ordinary rate, Basic + DA ÷ 26 ÷ 8.
 - [Leave encashment calculator](https://ccorex.com/in/tools/leave-encashment-calculator): encashment from Basic + DA, and the tax-free part on retirement or resignation (₹25 lakh limit).
+- [Free Excel templates](https://ccorex.com/in/templates): work order format, rate analysis, bar bending schedule, DPR, material quantities, RA bill and retention, contractor TDS and MSME payment tracker, salary slip and register, overtime and leave register, gratuity register, contract labour compliance tracker.
 - [Free billing workbook (Excel)](https://ccorex.com/in/tools/ra-bill-calculator): RA bill with TDS, GST TDS and retention, a retention register with DLP dates, and cement/steel reconciliation.
 
 ### Guides for Indian contractors

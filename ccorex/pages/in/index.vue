@@ -153,6 +153,10 @@
             </NuxtLink>
           </li>
         </ul>
+        <NuxtLink to="/in/templates" class="card mt-6 flex flex-col gap-3 border-brand-200 hover:border-brand-400 sm:flex-row sm:items-center sm:justify-between">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-file-excel text-2xl text-brand-600" aria-hidden="true"></i><span><span class="block font-semibold text-ink-900">Free Excel templates</span><span class="text-sm text-ink-600">Work order, rate analysis, BBS, DPR, RA bill, salary slip, gratuity and contract labour formats.</span></span></span>
+          <span class="btn-primary shrink-0">Get the templates</span>
+        </NuxtLink>
       </div>
     </section>
 

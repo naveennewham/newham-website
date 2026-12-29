@@ -9,6 +9,9 @@ author_role: "Construction estimating and project controls specialists"
 keywords: [bar bending schedule, bbs, bbs format, bbs in construction, cutting length of stirrup, bend deduction in bbs, steel weight formula d2/162, bar bending schedule for beam, bbs excel]
 related: /in/products/deeppms
 tool: steel-weight-calculator
+download:
+  file: /downloads/bar-bending-schedule-format.xlsx
+  title: "Bar bending schedule format with cutting length and weight (Excel)"
 faq:
   - q: "What is a bar bending schedule?"
     a: "A bar bending schedule (BBS) lists every reinforcement bar in a member with its bar mark, diameter, shape, number, cutting length and weight. It is used to cut and bend steel on site or in a yard, to order steel, and to check steel quantities in bills."

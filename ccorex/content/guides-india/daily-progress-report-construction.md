@@ -8,6 +8,9 @@ author: "CCorex team"
 author_role: "Construction project controls specialists"
 keywords: [daily progress report format, dpr format for construction, daily progress report construction, site daily report format, dpr in construction, daily site report, daily progress report excel, civil site daily report]
 related: /in/products/deeppms
+download:
+  file: /downloads/daily-progress-report-format.xlsx
+  title: "Daily progress report (DPR) format for site engineers (Excel)"
 faq:
   - q: "What is a DPR in construction?"
     a: "In site management, a DPR is a daily progress report: a one-page record of what happened on site that day, covering manpower, machinery, materials, work done, hindrances and safety. (In project finance, DPR can also mean a detailed project report, which is a different document.)"

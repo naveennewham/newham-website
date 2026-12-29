@@ -9,6 +9,9 @@ author_role: "HR and payroll software specialists"
 keywords: ["gratuity calculation", "gratuity calculation formula", "gratuity new labour code", "gratuity for fixed term employees", "gratuity after 1 year", "gratuity 15/26 formula", "gratuity 50 percent wages rule", "gratuity ceiling 20 lakh", "code on social security gratuity"]
 related: "/in/products/deephr"
 tool: "gratuity-calculator"
+download:
+  file: /downloads/gratuity-register-india.xlsx
+  title: "Gratuity register with eligibility and the ₹20 lakh cap (Excel)"
 faq:
   - q: "What is the formula for gratuity?"
     a: "Gratuity = last drawn monthly wages × 15 ÷ 26 × completed years of service. Wages are Basic plus DA (and retaining allowance). A final part year of more than six months counts as a full year."

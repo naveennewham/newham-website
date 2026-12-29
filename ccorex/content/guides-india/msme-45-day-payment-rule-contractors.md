@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: [msme 45 days payment rule, 43b(h) msme payment, section 37(2)(g) income tax act 2025, msme payment interest calculation, msmed act section 15, msme delayed payment interest, msme payment rule contractors, msme samadhaan delayed payment]
 related: /in/products/deeppms
 tool: msme-payment-calculator
+download:
+  file: /downloads/contractor-tds-msme-payment-tracker.xlsx
+  title: "MSME 45-day payment tracker with TDS on every bill (Excel)"
 faq:
   - q: "What is the MSME 45-day payment rule?"
     a: "Under section 15 of the MSMED Act, a buyer must pay a micro or small supplier within the period agreed in writing, which cannot exceed 45 days from the day of acceptance. If there is no written agreement, payment is due within 15 days."

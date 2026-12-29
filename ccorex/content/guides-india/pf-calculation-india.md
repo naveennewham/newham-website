@@ -9,6 +9,9 @@ author_role: "HR and payroll software specialists"
 keywords: ["pf calculation", "how to calculate pf", "employer pf contribution", "eps calculation 8.33", "epf wage ceiling 25000", "pf calculation formula", "esi calculation", "edli and admin charges", "pf and esi calculation for employer"]
 related: "/in/products/deephr"
 tool: "pf-esi-calculator"
+download:
+  file: /downloads/salary-slip-format-india.xlsx
+  title: "Salary slip and salary register with PF on the ₹25,000 ceiling and ESI (Excel)"
 faq:
   - q: "How is PF calculated on salary?"
     a: "PF is calculated on PF wages, which are Basic plus DA (and retaining allowance). The employee contributes 12% and the employer 12%. Out of the employer's 12%, 8.33% of wages up to the ceiling goes to the pension scheme (EPS) and the rest to the provident fund (EPF). The employer also pays EDLI and admin charges of 0.5% each on wages up to the ceiling."
