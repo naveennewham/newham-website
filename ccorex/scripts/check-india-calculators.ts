@@ -1,6 +1,6 @@
 // Checks utils/indiaCalculators.ts against hand-worked examples.
 // Run: node --experimental-strip-types scripts/check-india-calculators.ts
-import { raBill, pfEsi, gratuity, professionalTaxYear, professionalTax, materialReconciliation, cementBagsPerCum, priceEscalation, msmePayment, overtimePay, leaveEncashment, concreteQty, steelWeight, brickwork, plasterQty } from '../utils/indiaCalculators.ts'
+import { raBill, pfEsi, gratuity, professionalTaxYear, professionalTax, materialReconciliation, cementBagsPerCum, priceEscalation, msmePayment, overtimePay, leaveEncashment, concreteQty, steelWeight, brickwork, plasterQty, incomeTaxNew, ctcToInHand, houseCost } from '../utils/indiaCalculators.ts'
 
 let fail = 0
 const eq = (name: string, got: unknown, want: unknown) => {
@@ -94,3 +94,15 @@ eq('Plaster 100 m² 12 mm 1:4', [pl.wet, pl.dry, pl.cementBags, pl.sandM3], [1.2
 
 console.log(fail ? `\n${fail} FAILED` : '\nall passed')
 process.exit(fail ? 1 : 0)
+
+// Income tax, new regime: nil to 12 L; marginal relief at 12.1 L; 20 L; 60 L with 10% surcharge.
+eq('Tax 12 L nil', incomeTaxNew(1200000).total, 0)
+eq('Tax 12.1 L marginal relief 10,000 + cess', [incomeTaxNew(1210000).beforeRebate, incomeTaxNew(1210000).total], [61500, 10400])
+eq('Tax 20 L', incomeTaxNew(2000000).total, 208000)
+eq('Tax 60 L surcharge 10%', [incomeTaxNew(6000000).surcharge, incomeTaxNew(6000000).total], [138000, 1578720])
+// CTC 12 L, basic 50%, PF on ceiling in CTC, gratuity in CTC, Karnataka: gross 11,35,154; PT 2,500; tax nil.
+const ct = ctcToInHand({ ctc: 1200000, basicPct: 50, pf: 'ceiling', employerPfInCtc: true, gratuityInCtc: true, state: 'KA' })
+eq('CTC 12 L in-hand', [ct.employerPf, ct.gratuity, ct.grossA, ct.pt, ct.tax.total, ct.inHandA], [36000, 28846, 1135154, 2500, 0, 1096654])
+// House: 1,000 sq ft × 2 floors × ₹2,000 + 5%; cement 800 bags at ₹400.
+const hc = houseCost({ areaPerFloor: 1000, floors: 2, ratePerSqft: 2000, extrasPct: 5, rates: { cement: 400 } })
+eq('House cost', [hc.area, hc.base, hc.total, hc.quantities.cementBags, hc.quantities.steelKg, hc.materials], [2000, 4000000, 4200000, 800, 8000, 320000])

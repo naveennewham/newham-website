@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: [price escalation clause in construction, clause 10cc cpwd, 10cc escalation formula, price variation clause, escalation calculation construction, price adjustment formula construction india, escalation bill construction, wpi cpi escalation construction]
 related: /in/products/deeppms
 tool: price-escalation-calculator
+download:
+  file: /downloads/price-escalation-bill-format.xlsx
+  title: "Price escalation bill format with index log (Excel)"
 faq:
   - q: "What is a price escalation clause in construction?"
     a: "It is a contract clause that adjusts the amount paid to the contractor when the prices of materials, labour or fuel change after the base date. It uses published indices and a formula in the contract, and works both ways: the contractor is paid more when prices rise and the client recovers when they fall."
