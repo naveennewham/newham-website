@@ -9,6 +9,9 @@ author_role: "Payroll and HR compliance specialists"
 keywords: [overtime rules in india, overtime calculation india, overtime rate india, how to calculate overtime, overtime calculation formula, double overtime india, overtime under labour code, overtime for construction workers]
 related: /in/products/deephr
 tool: overtime-calculator
+download:
+  file: /downloads/overtime-leave-encashment-register-india.xlsx
+  title: "Overtime and leave encashment register for a whole team (Excel)"
 faq:
   - q: "What is the overtime rate in India?"
     a: "Overtime is paid at not less than twice the normal (ordinary) rate of wages. The Code on Wages, 2019 sets this for employees covered by it, and the earlier laws such as the Factories Act also required twice the ordinary rate."

@@ -6,6 +6,7 @@
         <p class="eyebrow-dark">Guides · India</p>
         <h1 class="h-display mt-4 max-w-4xl text-white">Guides for contractors and payroll teams in India</h1>
         <p class="lead-dark mt-5 max-w-2xl">RA bills, retention, escalation, material reconciliation, TDS, GST and statutory payroll, explained with worked examples and the current rules.</p>
+        <NuxtLink to="/in/templates" class="btn-primary mt-7"><i class="fa-solid fa-file-excel text-xs" aria-hidden="true"></i> Free Excel templates</NuxtLink>
       </div>
     </section>
 

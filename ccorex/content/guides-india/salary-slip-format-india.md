@@ -9,6 +9,9 @@ author_role: "Payroll and HR compliance specialists"
 keywords: [salary slip format, salary slip format in india, payslip format, salary slip sample, salary slip components, salary slip format in excel, pay slip format india, salary slip deductions]
 related: /in/products/deephr
 tool: pf-esi-calculator
+download:
+  file: /downloads/salary-slip-format-india.xlsx
+  title: "Salary slip format with PF, ESI, PT and TDS, plus a salary register (Excel)"
 faq:
   - q: "What should a salary slip contain?"
     a: "Employer and employee details, the pay period, days paid and loss of pay, each earning (Basic, DA, HRA, allowances, overtime), each deduction (PF, ESI, professional tax, TDS, LWF, loans), gross pay, total deductions and net pay. Many employers also show their own PF and ESI contributions and year-to-date figures."

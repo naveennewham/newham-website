@@ -9,6 +9,9 @@ author_role: "Construction finance and project controls specialists"
 keywords: [work order format, work order format for construction, work order format for contractor, work order sample, labour work order format, subcontract work order, work order in construction, work order terms and conditions]
 related: /in/products/deeppms
 tool: ra-bill-calculator
+download:
+  file: /downloads/work-order-format.xlsx
+  title: "Work order format with schedule of quantities and terms (Excel)"
 faq:
   - q: "What is a work order in construction?"
     a: "A work order is the written instruction from a contractor or owner to a subcontractor or vendor to carry out defined work at agreed rates and terms. It is the document every later bill is checked against."

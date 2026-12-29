@@ -9,6 +9,9 @@ author_role: "Construction finance and HR compliance specialists"
 keywords: ["principal employer liability", "principal employer compliance checklist", "contract labour pf esi compliance", "contract labour act principal employer", "osh code contract labour", "labour contractor pf challan", "principal employer responsibility for contract workers", "contract labour compliance construction"]
 related: "/in/products/deeppms"
 tool: "pf-esi-calculator"
+download:
+  file: /downloads/contract-labour-compliance-tracker.xlsx
+  title: "Contract labour compliance tracker for principal employers (Excel)"
 faq:
   - q: "Who is a principal employer?"
     a: "The principal employer is the person or organisation responsible for the establishment or site where contract workers are engaged through a contractor. On a construction project that is usually the main contractor or the developer, depending on who engages the labour contractor."

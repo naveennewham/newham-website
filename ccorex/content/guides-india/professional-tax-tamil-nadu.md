@@ -9,6 +9,9 @@ author_role: "HR and payroll software specialists"
 keywords: ["professional tax tamil nadu", "professional tax chennai", "chennai corporation professional tax slab", "tamil nadu professional tax half yearly", "professional tax calculation", "professional tax slab rates", "states without professional tax", "professional tax deduction from salary"]
 related: "/in/products/deephr"
 tool: "professional-tax-calculator"
+download:
+  file: /downloads/salary-slip-format-india.xlsx
+  title: "Salary slip and salary register with PT, PF and ESI (Excel)"
 faq:
   - q: "How is professional tax calculated in Tamil Nadu?"
     a: "Tamil Nadu professional tax is levied by local bodies on half-yearly income. Take the employee's income for the half-year (for a steady salary, monthly gross × 6), find the slab, and deduct the amount for that half-year. The year has two half-years: April to September and October to March."
