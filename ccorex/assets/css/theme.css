@@ -111,3 +111,6 @@ html.dark .light-surface .text-sky-700 { color: #0369a1; } html.dark .light-surf
 html.dark .light-surface .bg-emerald-100 { background-color: #d1fae5; } html.dark .light-surface .bg-rose-100 { background-color: #ffe4e6; } html.dark .light-surface .bg-amber-100 { background-color: #fef3c7; }
 html.dark .light-surface .bg-sky-50 { background-color: #f0f9ff; } html.dark .light-surface .bg-rose-50 { background-color: #fff1f2; } html.dark .light-surface .bg-violet-50 { background-color: #f5f3ff; }
 html.dark .light-surface .chip-ai { background-color: #f3f1ff; color: #5925dc; }
+
+/* Selected text stays readable on dark surfaces. */
+html.dark ::selection { background-color: rgb(51 207 231 / .35); color: #fff; }
