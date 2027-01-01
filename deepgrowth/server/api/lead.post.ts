@@ -75,12 +75,13 @@ export default defineEventHandler(async (event) => {
     }
     sends.push($fetch(cfg.netlifyFormsUrl, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString(), timeout: 10_000 }))
   }
-  if (!sends.length) throw createError({ statusCode: 503, statusMessage: 'The enquiry service is not configured.' })
+  if (!sends.length) console.error(JSON.stringify({ msg: 'lead not delivered: no destination configured (set NUXT_MARKAITING_LEAD_SECRET)' }))
+  if (!sends.length) throw createError({ statusCode: 503, statusMessage: `Sorry, we could not send your enquiry just now. Please email admin@newhamtech.com or call +65 8784 8588 and we will reply within one working day.` })
 
   const results = await Promise.allSettled(sends)
   const failed = results.filter((r) => r.status === 'rejected') as PromiseRejectedResult[]
   for (const f of failed) console.error(JSON.stringify({ msg: 'lead forward failed', error: String(f.reason).slice(0, 300) }))
   // Delivered if at least one destination took it.
-  if (failed.length === results.length) throw createError({ statusCode: 502, statusMessage: 'Your enquiry could not be sent.' })
+  if (failed.length === results.length) throw createError({ statusCode: 502, statusMessage: `Sorry, your enquiry could not be sent. Please email admin@newhamtech.com or call +65 8784 8588 and we will reply within one working day.` })
   return { ok: true }
 })
